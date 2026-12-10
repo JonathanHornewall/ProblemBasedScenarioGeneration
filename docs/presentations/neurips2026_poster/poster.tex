@@ -202,11 +202,12 @@ decisions; attained stochastic optima; $A$ and $W_\xi$ of full row rank.}
 
 \begin{pblock}[57.07cm]{Making decision-regret\newline differentiable via regularization}
 To enable back-propagation, we add a log-barrier or quadratic
-regularizer, $R_{\mu,\rho}(v)=\frac\rho2\|v\|^2-\mu\sum\nolimits_j\log v_j$:
+regularizer:
 \begin{gather*}
   G_{\mu,\rho}(z,\xi)=c^\top z+R_{\mu,\rho}(z)+Q_{\mu,\rho}(z,\xi),\\
   Q_{\mu,\rho}(z,\xi)=\min_{\substack{y\ge0\\W_\xi y=h_\xi-Tz}}
-    \bigl\{q_\xi^\top y+R_{\mu,\rho}(y)\bigr\}.
+    \bigl\{q_\xi^\top y+R_{\mu,\rho}(y)\bigr\},\\
+  R_{\mu,\rho}(v)=\tfrac\rho2\|v\|^2-\mu\sum\nolimits_j\log v_j.
 \end{gather*}
 For the log-barrier ($\rho=0$) we write $G_\mu$,
 $F_\mu(z\mid x)=\E[G_\mu(z,\xi)\mid x]$ and
