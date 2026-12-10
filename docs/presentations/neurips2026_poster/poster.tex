@@ -85,8 +85,6 @@
     Bengio, Frejinger, Lodi, Patel, Sankaranarayanan (2020), CPAIOR.\enspace
     Birge \& Louveaux (2011), \textit{Introduction to Stochastic
     Programming}, Springer.\enspace
-    Estes \& Richard (2023), INFORMS J.\ Optim.\enspace
-    Homem-de-Mello, Valencia, Lagos, Lagos (2024), arXiv:2411.03520.\enspace
     Mandi \& Guns (2020), NeurIPS.\enspace
     Wright (1997), \textit{Primal-Dual Interior-Point Methods}, SIAM.};
   \node[anchor=east, align=flush right, inner sep=0pt, text=white,
@@ -168,19 +166,14 @@ second-stage decision \pcite{notation of Birge \& Louveaux, 2011}:
 \begin{column}{\colA}
 
 \begin{pblock}[57.07cm]{Existence of decision-optimizing scenarios}
-To obtain optimal decisions via DFL, decision-optimizing scenarios must
-exist. For a context $x$, a \key{decision-optimizing scenario} $\xi^*$
+For a context $x$, a \key{decision-optimizing scenario} $\xi^*$
 induces an optimal first-stage decision $z^\#$ that is also optimal for
 the contextual distribution of scenarios:
 \gap
 \begin{center}\input{figures/existence.tex}\end{center}
 \gap
-Bengio et al.\ (2020) formalized the existence question as a conjecture,
-and several papers have given partial answers
-\pcite{Estes \& Richard, 2023; Homem-de-Mello et al., 2024}. For
-contextual linear recourse problems, our theorem gives a comprehensive
-answer:
-\gap
+We provide an existence result for our problem class:
+\par\vspace{0.6cm}
 \begin{ptheorem}{Theorem 1 (decision-optimizing scenarios exist)}
 Fix a context $x$, $\mu\ge0$ and a reference scenario $\tilde\xi\in\Xi$
 with $\tilde W=W_{\tilde\xi}$ and $\tilde h=h_{\tilde\xi}$. Let $z^\#$
