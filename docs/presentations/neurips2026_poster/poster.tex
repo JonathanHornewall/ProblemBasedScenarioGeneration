@@ -136,13 +136,10 @@ to \term{decision-regret}:
 \vspace{0.9cm}
 
 \begin{pblock}[14.05cm]{Our problem: Contextual linear recourse problems}
-A first-stage decision
-$z\in Z$ is made based on the observed context $x$; a second-stage,
-corrective decision $y$ is made after the fact, when the
-scenario is observed. A scenario $\xi=(W_\xi,h_\xi,q_\xi)$ consists of a
-constraint matrix, a right-hand-side vector and a cost vector; together
-with the first-stage decision, it determines the constraints on the
-second-stage decision:
+A first-stage decision $z\in Z$ is made based on the observed context
+$x$. A second-stage, corrective decision $y$ is made after the scenario
+is observed. The scenario and first-stage decision determine the
+parameters for the second stage:
 \gap
 \begin{gather*}
   G(z,\xi)=c^\top z+Q(z,\xi),\qquad Z=\{z\ge0:Az=b\},\\
