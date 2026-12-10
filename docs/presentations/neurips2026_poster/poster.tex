@@ -149,7 +149,7 @@ parameters for the second stage:
 \gap
 \begin{center}\scalebox{0.92}{\input{figures/twostage.tex}}\end{center}
 \gap
-{\boldfont Remark:} Our only restrictive assumption is a deterministic
+{\boldfont Remark:} Our most restrictive assumption is a deterministic
 transition matrix $T$.
 \end{pblock}
 \end{column}
@@ -235,8 +235,7 @@ For every prediction \mbox{$\hat\xi=(\tilde W,\hat h,\hat q)$},
 \begin{align*}
   &\nabla_{\hat h}L_{\mu,\rho}(\hat\xi\mid x)=0\\
   \iff{}&\nabla_{\hat q}L_{\mu,\rho}(\hat\xi\mid x)=0\\
-  \iff{}&z_{\mu,\rho}(\hat\xi)\in\argmin_{z\in Z}\E\bigl[G_{\mu,\rho}(z,\xi)\bigm| x\bigr]\\
-  \iff{}&L_{\mu,\rho}(\hat\xi\mid x)=0.
+  \iff{}&\hat\xi\text{ minimizes }L_{\mu,\rho}(\cdot\mid x).
 \end{align*}
 \end{ptheorem}
 \gap
