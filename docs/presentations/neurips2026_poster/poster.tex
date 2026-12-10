@@ -174,7 +174,7 @@ interpretation.
 \begin{ptheorem}{Theorem 1 (decision-optimizing scenarios exist)}
 Fix a context $x$, $\mu\ge0$ and a reference scenario $\tilde\xi\in\Xi$
 with $\tilde W=W(\tilde\xi)$ and $\tilde h=h(\tilde\xi)$. Let $z^\#$
-minimize $F_\mu(\cdot\mid x)$.\par\smallskip
+minimize $\E[G_\mu(\cdot,\xi)\mid x]$.\par\smallskip
 \term{(i) Learning the cost vector.} There exists $q^*$ such that
 \[
   z^\#\in\argmin_{z\in Z}G_\mu\bigl(z,(\tilde W,\tilde h,q^*)\bigr).
