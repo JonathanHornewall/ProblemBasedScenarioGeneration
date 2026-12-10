@@ -99,7 +99,7 @@
 \begin{column}{\colI}
 \postersection{1}{Background}
 
-\begin{pblock}[11.6cm]{Contextual optimization}
+\begin{pblock}[8.05cm]{Contextual optimization}
 A contextual optimization problem has random parameters $\xi\in\Xi$.
 Decisions $z\in Z$ are made based on contextual information
 $x\in\mathcal X$. We call $x$ a \term{context} and $\xi$ a
@@ -135,7 +135,7 @@ to \term{decision-regret}:
 \end{pblock}
 \vspace{0.9cm}
 
-\begin{pblock}[14.05cm]{Our problem: Contextual linear recourse problems}
+\begin{pblock}[17.6cm]{Our problem: Contextual linear recourse problems}
 A first-stage decision $z\in Z$ is made based on the observed context
 $x$. A second-stage, corrective decision $y$ is made after the scenario
 is observed. The scenario and first-stage decision determine the
@@ -145,6 +145,8 @@ parameters for the second stage:
   G(z,\xi)=c^\top z+Q(z,\xi),\qquad Z=\{z\ge0:Az=b\},\\
   Q(z,\xi)=\min_{\substack{y\ge0\\W_\xi y=h_\xi-Tz}}q_\xi^\top y.
 \end{gather*}
+\gap
+\begin{center}\input{figures/twostage.tex}\end{center}
 \gap
 \end{pblock}
 \end{column}

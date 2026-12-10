@@ -1,0 +1,36 @@
+% Schematic of a two-stage stochastic program (not data): the first-stage
+% decision z is made before the scenario is revealed; a recourse decision
+% then adapts to each scenario, with constraints set by the scenario and by z.
+\begin{tikzpicture}[x=1cm, y=1cm,
+  box/.style={rounded corners=0.3cm, inner sep=0.3cm, align=center,
+    font=\small},
+  flow/.style={-{Stealth[length=0.5cm, width=0.46cm]}, line width=0.1cm,
+    pNavy},
+  scen/.style={circle, fill=pNavyTint, draw=pSlate, line width=0.06cm,
+    minimum size=1.3cm, inner sep=0pt, font=\small},
+  stage/.style={font=\small, text=pSlate, anchor=south},
+]
+  % the scenario is revealed between the two stages
+  \draw[pSlate, line width=0.06cm, dash pattern=on 0.3cm off 0.2cm]
+    (12.6,-3.2) -- (12.6,3.3);
+  \node[stage] at (6.3,3.35)
+    {\key{Stage 1:} decide $z$ before $\xi$ is known};
+  \node[stage] at (21.0,3.35)
+    {\key{Stage 2:} observe $\xi\sim P(\cdot\mid x)$,
+     adapt $y$};
+
+  \node[font=\small, align=center, text=pInk] (x) at (0.9,0)
+    {context\\[0.15em]$x$};
+  \node[box, fill=pNavy, text=white, text width=4.4cm, minimum height=2.5cm]
+    (z) at (6.6,0) {first stage\\[0.3em]$z\in Z$};
+  \draw[flow] (x) -- (z);
+
+  \foreach \k/\y in {1/2.3, 2/0, 3/-2.3} {
+    \node[scen] (s\k) at (16.0,\y) {$\xi_\k$};
+    \node[box, fill=pTealTint, minimum height=1.6cm, anchor=west]
+      (y\k) at (18.7,\y)
+      {recourse $y_\k$:\enspace $W_{\xi_\k}y_\k=h_{\xi_\k}-Tz$};
+    \draw[flow] (z.east) -- (s\k);
+    \draw[flow] (s\k) -- (y\k);
+  }
+\end{tikzpicture}

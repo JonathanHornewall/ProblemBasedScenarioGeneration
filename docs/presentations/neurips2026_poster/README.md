@@ -26,8 +26,9 @@ cp build/poster.pdf poster.pdf
 
 - `poster.tex`: content, header, contribution strip and footer.
 - `poster-theme.sty`: colours, fonts, section headers and card styles.
-- `figures/pipeline.tex`, `figures/existence.tex`, `figures/homotopy.tex`:
-  TikZ diagrams. The existence and homotopy figures are schematics, not data.
+- `figures/pipeline.tex`, `figures/existence.tex`, `figures/homotopy.tex`,
+  `figures/twostage.tex`: TikZ diagrams. The existence, homotopy and two-stage
+  figures are schematics, not data.
 - `figures/regret.tex`: one-dimensional analytic illustration of the
   vanishing-gradient pathology (data from `make_regret_curves.py`). It is not a
   figure or an experiment from the paper.
