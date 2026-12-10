@@ -124,14 +124,13 @@ predictions $\hat\xi:\mathcal X\to\Xi$, and use their induced decisions:
 \[
   \hat z(x)=z\bigl(\hat\xi(x)\bigr)\in\argmin_{z\in Z}G\bigl(z,\hat\xi(x)\bigr).
 \]
-\key{Decision-focused learning} (DFL) trains $\hat\xi$ to generate
-scenarios that minimize the \term{decision-regret}:
+\key{Decision-focused learning} (DFL) optimizes a scenario generator
+$\hat\xi$ over a hypothesis class $\mathcal H_\xi$ for the cost of its
+induced decisions:
 \gap
-\[
-  L(\hat\xi\mid x)
-  =\E\bigl[G\bigl(z(\hat\xi),\xi\bigr)-G\bigl(z^\#(x),\xi\bigr)\bigm| x\bigr]
-  \ \ge 0.
-\]
+\begin{center}$\displaystyle
+  \min_{\hat\xi\in\mathcal H_\xi}\
+  \frac1N\sum_{i=1}^N G\bigl(z(\hat\xi(x_i)),\xi_i\bigr).$\end{center}
 \gap
 \begin{center}\resizebox{\linewidth}{!}{\input{figures/pipeline.tex}}\end{center}
 \gap
