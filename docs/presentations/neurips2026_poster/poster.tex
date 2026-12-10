@@ -215,21 +215,21 @@ log-barrier ($\mu=0.25$) regularization, each evaluated with the matching
 regularized objective.}
 \vspace{0.45em}
 \gap
-Log-barrier regularization gives a \key{generalized convexity} guarantee:
-the expected regret is componentwise invex in $\hat h$ and $\hat q$. If its
-derivative with respect to either vector vanishes, the scenario is
-decision-optimizing:
+Log-barrier regularization gives a \key{generalized convexity} guarantee.
+If the derivative is zero with respect to either $\hat q$ or $\hat h$, the
+induced decision is optimal:
 \gap
 \begin{ptheorem}{Theorem 2 (componentwise invexity)}
 Fix $x$, $\mu>0$ and a full-row-rank $\tilde W$. Let
 \[
-  L_\mu(\hat\xi\mid x)=\E\bigl[G_\mu\bigl(z_\mu(\hat\xi),\xi\bigr)\bigm| x\bigr],
+  L_\mu(\hat\xi\mid x)=\E\bigl[G_\mu\bigl(z_\mu(\hat\xi),\xi\bigr)\bigm| x\bigr].
 \]
 For every prediction \mbox{$\hat\xi=(\tilde W,\hat h,\hat q)$},
 \begin{align*}
-  \nabla_{\hat h}L_\mu(\hat\xi\mid x)=0
-  &\iff\nabla_{\hat q}L_\mu(\hat\xi\mid x)=0\\
-  &\iff z_\mu(\hat\xi)=z_\mu^\#(x)\iff L_\mu(\hat\xi\mid x)=0.
+  &\nabla_{\hat h}L_\mu(\hat\xi\mid x)=0\\
+  \iff{}&\nabla_{\hat q}L_\mu(\hat\xi\mid x)=0\\
+  \iff{}&z_\mu(\hat\xi)=z_\mu^\#(x)\\
+  \iff{}&L_\mu(\hat\xi\mid x)=0.
 \end{align*}
 \end{ptheorem}
 \gap
