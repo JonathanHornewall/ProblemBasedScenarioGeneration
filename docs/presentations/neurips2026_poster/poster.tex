@@ -238,6 +238,8 @@ For every prediction \mbox{$\hat\xi=(\tilde W,\hat h,\hat q)$},
   \iff{}&\hat\xi\text{ minimizes }L_{\mu,\rho}(\cdot\mid x).
 \end{align*}
 \end{ptheorem}
+\smallprint{Assumptions: as for Theorem 1; the regularized single-scenario
+problems for $\tilde\xi$ and $\hat\xi$ have finite, attained optima.}
 \gap
 \end{pblock}
 
@@ -329,12 +331,11 @@ Quadratic + objective regularization + homotopy & \best{0.238}\sd{0.034}
 \begin{itemize}\setlength{\itemsep}{0.42em plus 1fill}
 \item We give a framework for extending DFL to
   \key{contextual linear recourse problems}.
-\item Our existence guarantee for decision-optimizing scenarios has broader relevance for stochastic
+\item Theorem 1 has broader relevance for stochastic
   programming, answering a conjecture by Bengio et al.\ (2020) for linear
   recourse problems.
-\item Our generalized-convexity theorem for log-barrier regularization
-  resolves a known pathology of generic differentiable optimization
-  layers, narrowing the gap between them and specialized convex DFL losses.
+\item Theorem 2 solves a known pathology, narrowing the gap between
+  differentiable optimization layers and specialized convex DFL losses.
 \item Future work: more scalable methods, convex regret surrogates, and
   problems with integer variables.
 \end{itemize}
