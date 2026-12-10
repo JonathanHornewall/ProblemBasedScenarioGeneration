@@ -225,17 +225,17 @@ If the derivative is zero with respect to either $\hat q$ or $\hat h$, the
 induced decision is optimal:
 \gap
 \begin{ptheorem}{Theorem 2 (componentwise invexity)}
-Fix $x$, $\mu>0$ and a full-row-rank $\tilde W$. Let
+Fix $x$, $\mu>0$, $\rho\ge0$ and a full-row-rank $\tilde W$. Let
 \[
-  L_\mu(\hat\xi\mid x)=\E\bigl[G_\mu\bigl(z_\mu(\hat\xi),\xi\bigr)\bigm| x\bigr]
-    -\min_{z\in Z}\E\bigl[G_\mu(z,\xi)\bigm| x\bigr].
+  L_{\mu,\rho}(\hat\xi\mid x)=\E\bigl[G_{\mu,\rho}\bigl(z_{\mu,\rho}(\hat\xi),\xi\bigr)\bigm| x\bigr]
+    -\min_{z\in Z}\E\bigl[G_{\mu,\rho}(z,\xi)\bigm| x\bigr].
 \]
 For every prediction \mbox{$\hat\xi=(\tilde W,\hat h,\hat q)$},
 \begin{align*}
-  &\nabla_{\hat h}L_\mu(\hat\xi\mid x)=0\\
-  \iff{}&\nabla_{\hat q}L_\mu(\hat\xi\mid x)=0\\
-  \iff{}&z_\mu(\hat\xi)\in\argmin_{z\in Z}\E\bigl[G_\mu(z,\xi)\bigm| x\bigr]\\
-  \iff{}&L_\mu(\hat\xi\mid x)=0.
+  &\nabla_{\hat h}L_{\mu,\rho}(\hat\xi\mid x)=0\\
+  \iff{}&\nabla_{\hat q}L_{\mu,\rho}(\hat\xi\mid x)=0\\
+  \iff{}&z_{\mu,\rho}(\hat\xi)\in\argmin_{z\in Z}\E\bigl[G_{\mu,\rho}(z,\xi)\bigm| x\bigr]\\
+  \iff{}&L_{\mu,\rho}(\hat\xi\mid x)=0.
 \end{align*}
 \end{ptheorem}
 \gap
