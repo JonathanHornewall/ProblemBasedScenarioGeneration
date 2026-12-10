@@ -117,14 +117,14 @@ $\mathcal H$:
 
 \begin{pblock}[19.8cm]{Decision-focused learning}
 Machine-learning models struggle to learn decisions when constraints are
-challenging. An alternative is to use scenario
-predictions $\hat\xi:\mathcal X\to\Xi$, and use their induced decisions:
+challenging. An alternative is to train a scenario
+predictor and then use its induced decisions:
 \[
   \hat z(x)=z\bigl(\hat\xi(x)\bigr)\in\argmin_{z\in Z}G\bigl(z,\hat\xi(x)\bigr).
 \]
 \key{Decision-focused learning} (DFL) optimizes a scenario generator
-$\hat\xi$ over a hypothesis class $\mathcal H_\xi$ for the cost of its
-induced decisions:
+$\hat\xi$ over a hypothesis class $\mathcal H_\xi$ directly with respect
+to \term{decision-regret}:
 \gap
 \begin{center}$\displaystyle
   \min_{\hat\xi\in\mathcal H_\xi}\
