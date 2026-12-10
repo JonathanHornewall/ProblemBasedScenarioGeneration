@@ -2,39 +2,39 @@
 % program over the conditional scenario distribution and the single-scenario
 % problem for one fictitious scenario share the optimal first-stage decision.
 \begin{tikzpicture}[x=1cm, y=1cm,
-  box/.style={rounded corners=0.3cm, minimum height=2.55cm, inner sep=0.25cm,
+  box/.style={rounded corners=0.3cm, minimum height=3.6cm, inner sep=0.3cm,
     align=center, font=\small, text width=8.1cm},
   flow/.style={-{Stealth[length=0.5cm, width=0.46cm]}, line width=0.1cm,
     pNavy},
 ]
   % conditional scenario distribution
-  \fill[pNavyTint] (2.3,2.95) ellipse (2.4cm and 1.35cm);
-  \foreach \px/\py/\r in {1.1/3.35/0.28, 2.0/2.3/0.36, 2.9/3.65/0.22,
-                          3.5/2.6/0.31, 1.7/3.05/0.19, 2.6/3.0/0.25}
+  \fill[pNavyTint] (2.3,4.4) ellipse (2.5cm and 1.55cm);
+  \foreach \px/\py/\r in {1.1/4.8/0.30, 2.0/3.7/0.38, 2.9/5.15/0.24,
+                          3.5/4.0/0.33, 1.7/4.5/0.21, 2.6/4.45/0.27}
     \fill[pSlate] (\px,\py) circle (\r);
-  \node[font=\footnotesize, text=pSlate, anchor=north] at (2.3,1.55)
+  \node[font=\small, text=pSlate, anchor=north] at (2.3,2.7)
     {scenarios $\xi\sim P(\cdot\mid x)$};
   % fictitious scenario
   \node[star, star points=5, star point ratio=2.3, fill=pAmber,
-    minimum size=1.45cm, inner sep=0pt] at (2.3,-1.45) {};
-  \node[font=\footnotesize, text=pAmber, anchor=north] at (2.3,-2.25)
+    minimum size=2.0cm, inner sep=0pt] at (2.3,-3.0) {};
+  \node[font=\small, text=pAmber, anchor=north] at (2.3,-4.05)
     {one fictitious $\xi^*$};
 
-  \node[box, fill=pNavyTint] (sp) at (11.9,2.95)
+  \node[box, fill=pNavyTint] (sp) at (11.9,4.4)
     {stochastic program\\[0.2em]$\displaystyle\min_{z\in Z}F_\mu(z\mid x)$};
-  \node[box, fill=pAmberTint] (ss) at (11.9,-1.45)
+  \node[box, fill=pAmberTint] (ss) at (11.9,-3.0)
     {single-scenario problem\\[0.2em]
      $\displaystyle\min_{z\in Z}G_\mu(z,\xi^*)$};
-  \draw[flow] (4.85,2.95) -- (sp.west);
-  \draw[flow] (3.3,-1.45) -- (ss.west);
+  \draw[flow] (4.95,4.4) -- (sp.west);
+  \draw[flow] (3.4,-3.0) -- (ss.west);
 
-  \node[font=\normalsize, text=pNavy] (z1) at (19.05,2.95) {$z^\#$};
-  \node[font=\normalsize, text=pNavy] (z2) at (19.05,-1.45) {$z^\#$};
+  \node[font=\normalsize, text=pNavy] (z1) at (18.35,4.4) {$z^\#$};
+  \node[font=\normalsize, text=pNavy] (z2) at (18.35,-3.0) {$z^\#$};
   \draw[flow] (sp.east) -- (z1.west);
   \draw[flow] (ss.east) -- (z2.west);
   \draw[pTeal, line width=0.08cm, decorate,
     decoration={brace, amplitude=0.32cm}]
-    (19.85,3.45) -- (19.85,-1.95)
-    node[midway, right=0.5cm, font=\small, text=pTeal, align=flush left]
+    (19.15,5.0) -- (19.15,-3.6)
+    node[midway, right=0.5cm, font=\normalsize, text=pTeal, align=flush left]
     {same optimal\\first-stage\\decision};
 \end{tikzpicture}

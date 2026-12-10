@@ -93,8 +93,7 @@
     Wright (1997), \textit{Primal-Dual Interior-Point Methods}, SIAM.};
   \node[anchor=east, align=flush right, inner sep=0pt, text=white,
     font=\small] at (138.0,1.45) {%
-    jonathan.hornewall@enpc.fr\\[0.15em]
-    github.com/JonathanHornewall/neurips-scenario-dfl};
+    jonathan.hornewall@enpc.fr};
 }
 
 \begin{document}
@@ -209,25 +208,6 @@ For $\mu>0$ the induced first-stage decision is unique.
 \smallprint{Assumptions: compact support with finite conditional
 supports; strictly feasible recourse at strictly positive first-stage
 decisions; attained stochastic optima; $A$ and $W_\xi$ of full row rank.}
-\vspace{0.35em}
-\gap
-\begin{itemize}
-\item By setting $\mu=0$, the theorem covers non-regularized linear
-  programs. It holds for more general regularizers:
-  $R_{\mu,\rho}(v)=\frac\rho2\|v\|^2-\mu\sum_j\log v_j$, which includes
-  quadratic regularization.
-\item The learned component need not match the pattern of randomness in
-  the problem: predicting the right-hand side $\hat h$ can learn optimal
-  decisions of problems with random second-stage costs $q$, and predicting
-  $\hat q$ works even when $h$ and $W$ are random.
-\item The scenario $\xi^*$ is fictitious: it need not lie in the support
-  of $P$. The proof is constructive, through the probability-weighted
-  recourse multiplier $\bar\lambda=\sum_\xi p_x(\xi)\lambda_\xi$; for
-  $\mu=0$, $q^*=\tilde W^\top\bar\lambda$ and $h^*=Tz^\#$.
-\item Counterexamples delineate the scope: the guarantee can fail if only
-  some coordinates are learned, if $T$ is random, or if $W$ is random when
-  learning $h$.
-\end{itemize}
 \gap
 \end{pblock}
 
