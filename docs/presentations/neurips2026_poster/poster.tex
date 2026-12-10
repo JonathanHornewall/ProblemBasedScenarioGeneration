@@ -99,7 +99,7 @@
 \begin{column}{\colI}
 \postersection{1}{Background}
 
-\begin{pblock}[8.95cm]{Contextual optimization}
+\begin{pblock}[6.75cm]{Contextual optimization}
 A contextual optimization problem has random parameters $\xi\in\Xi$.
 Decisions $z\in Z$ are made based on contextual information
 $x\in\mathcal X$. We call $x$ a \term{context} and $\xi$ a
@@ -115,7 +115,7 @@ $\mathcal H$:
 \end{pblock}
 \vspace{0.9cm}
 
-\begin{pblock}[19.8cm]{Decision-focused learning}
+\begin{pblock}[19.15cm]{Decision-focused learning}
 Machine-learning models struggle to learn decisions when constraints are
 challenging. An alternative is to train a scenario
 predictor and then use its induced decisions:
@@ -136,7 +136,7 @@ to \term{decision-regret}:
 \end{pblock}
 \vspace{0.9cm}
 
-\begin{pblock}[18.6cm]{Our focus: Contextual linear recourse problems}
+\begin{pblock}[19.4cm]{Our problem: Contextual two-stage stochastic linear programs}
 A first-stage decision $z\in Z$ is made based on the observed context
 $x$. A second-stage, corrective decision $y$ is made after the scenario
 is observed. The scenario and first-stage decision determine the
@@ -147,8 +147,10 @@ parameters for the second stage:
   Q(z,\xi)=\min_{\substack{y\ge0\\W(\xi)y=h(\xi)-Tz}}q(\xi)^\top y.
 \end{gather*}
 \gap
-\begin{center}\input{figures/twostage.tex}\end{center}
+\begin{center}\scalebox{0.92}{\input{figures/twostage.tex}}\end{center}
 \gap
+{\boldfont Remark:} Our only restrictive assumption is a deterministic
+transition matrix $T$.
 \end{pblock}
 \end{column}
 
