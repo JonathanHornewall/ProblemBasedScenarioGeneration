@@ -254,9 +254,9 @@ For every prediction \mbox{$\hat\xi=(\tilde W,\hat h,\hat q)$},
 \begin{column}{\colB}
 \postersection{3}{Practical methodology}
 
-\begin{pblock}{Homotopy training}
+\begin{pblock}{Our method: CSP-IPM}
 \begin{minipage}[c]{19.9cm}\raggedright
-To mitigate the regularizer bias, we use a homotopy approach inspired by
+To mitigate the regularizer bias, we use a \key{homotopy approach} inspired by
 classical interior-point methods \pcite{Wright, 1997}, progressively
 reducing regularization during training, $\mu_1>\mu_2>\dots>\mu_f$.
 \end{minipage}\hfill
@@ -331,7 +331,7 @@ Quadratic + objective regularization + homotopy & \best{0.238}\sd{0.034}
 \item We give a framework for extending DFL to
   \key{contextual linear recourse problems}.
 \item Theorem 1 has broader relevance for stochastic
-  programming, answering Bengio's conjecture for our problem class.
+  programming, answering the conjecture of Bengio et al.\ for our problem class.
 \item Theorem 2 solves a known pathology, narrowing the gap between
   differentiable optimization layers and specialized convex DFL losses.
 \item Future work: more scalable methods, convex regret surrogates, and
