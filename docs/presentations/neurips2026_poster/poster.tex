@@ -106,37 +106,44 @@
 \begin{column}{\colI}
 \postersection{1}{Introduction}
 
-\begin{pblock}{Contextual optimization}
+\begin{pblock}[12.2cm]{Contextual optimization}
 A contextual optimization problem is a decision problem with unknown
 parameters $\xi\in\Xi$, where a decision $z\in Z$ must be made based on
 covariates $x\in\mathcal X$ that correlate with the parameters,
 $(x,\xi)\sim P$. Covariates are called \term{contexts} and the parameters
 \term{scenarios}. From samples of $P$, the learning problem is to find an
 optimal \term{decision rule} mapping contexts to decisions:
-\[
+\gap
+\begin{center}$\displaystyle
   \min_{\hat z:\,\mathcal X\to Z}\
-  \E_{(x,\xi)\sim P}\bigl[G(\hat z(x),\xi)\bigr],
-\]
-solved by $z^\#(x)\in\argmin_{z\in Z}F(z\mid x)$, with
+  \E_{(x,\xi)\sim P}\bigl[G(\hat z(x),\xi)\bigr],$\end{center}
+\gap
+\noindent solved by $z^\#(x)\in\argmin_{z\in Z}F(z\mid x)$, with
 $F(z\mid x)=\E[G(z,\xi)\mid x]$.
+\gap
 \end{pblock}
+\vspace{0.9cm}
 
-\begin{pblock}{Decision-focused learning}
+\begin{pblock}[19.2cm]{Decision-focused learning}
 Machine-learning models struggle to learn decisions when the constraints
 defining $Z$ are challenging. An alternative is to learn scenario
 predictions $\hat\xi:\mathcal X\to\Xi$, then solve the predicted problem:
 $z(\hat\xi)\in\argmin_{z\in Z}G(z,\hat\xi)$.
 \key{Decision-focused learning} (DFL) trains $\hat\xi$ to generate
 scenarios that minimize the \term{decision-regret}:
+\gap
 \[
   L(\hat\xi\mid x)
   =\E\bigl[G\bigl(z(\hat\xi),\xi\bigr)-G\bigl(z^\#(x),\xi\bigr)\bigm| x\bigr]
   \ \ge 0.
 \]
-\begin{center}\input{figures/pipeline.tex}\end{center}
+\gap
+\begin{center}\resizebox{\linewidth}{!}{\input{figures/pipeline.tex}}\end{center}
+\gap
 \end{pblock}
+\vspace{0.9cm}
 
-\begin{pblock}{Contextual linear recourse problems}
+\begin{pblock}[15.95cm]{Contextual linear recourse problems}
 A subclass of contextual optimization problems with a rich literature and
 essential applications, notably in energy. A first-stage decision
 $z\in Z$ is made based on the observed context $x$; a second-stage,
@@ -145,24 +152,12 @@ scenario is observed. A scenario $\xi=(W_\xi,h_\xi,q_\xi)$ consists of a
 constraint matrix, a right-hand-side vector and a cost vector; together
 with the first-stage decision, it determines the constraints on the
 second-stage decision \pcite{notation of Birge \& Louveaux, 2011}:
+\gap
 \begin{gather*}
   G(z,\xi)=c^\top z+Q(z,\xi),\qquad
   Q(z,\xi)=\min_{y\in Y(z,\xi)}q_\xi^\top y,\\
   Z=\{z\ge0:Az=b\},\qquad Y(z,\xi)=\{y\ge0:W_\xi y=h_\xi-Tz\}.
 \end{gather*}
-\end{pblock}
-
-\begin{pblock}[8.38cm]{Log-barrier regularization}
-We use the log-barrier regularized problem, defined by regularizing
-$G$~and~$Q$:
-\begin{gather*}
-  G_\mu(z,\xi)=c^\top z-\mu\sum\nolimits_j\log z_j+Q_\mu(z,\xi),\\
-  Q_\mu(z,\xi)=\min_{y\in Y(z,\xi)}
-    \Bigl\{q_\xi^\top y-\mu\sum\nolimits_k\log y_k\Bigr\}.
-\end{gather*}
-With $F_\mu(z\mid x)=\E[G_\mu(z,\xi)\mid x]$, the induced decision
-$z_\mu(\hat\xi)=\argmin_{z\in Z}G_\mu(z,\hat\xi)$ is unique for $\mu>0$;
-$\mu=0$ recovers the linear program.
 \gap
 \end{pblock}
 \end{column}
