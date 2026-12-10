@@ -32,7 +32,7 @@ cp build/poster.pdf poster.pdf
 - `figures/regret.tex`: one-dimensional analytic illustration of the
   vanishing-gradient pathology (data from `make_regret_curves.py`). It is not a
   figure or an experiment from the paper.
-- `assets/logos/`: NeurIPS, ENPC and IP Paris, CERMICS and UAI logos.
+- `assets/logos/`: NeurIPS, ENPC and IP Paris, CERMICS and UAI logos. The UAI crest is cropped from the high-resolution Wikimedia Commons file "Logo Universidad Adolfo Ibáñez.JPG"; the CERMICS logo has its outdated "École des Ponts ParisTech" line and bar removed.
 
 ## Provenance
 
