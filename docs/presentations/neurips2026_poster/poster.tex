@@ -106,15 +106,13 @@ A contextual optimization problem has random parameters $\xi\in\Xi$.
 Decisions $z\in Z$ are made based on contextual information
 $x\in\mathcal X$. We call $x$ the \term{context} and $\xi$ the
 \term{scenario}. From a dataset of context-scenario pairs
-$\{(x_i,\xi_i)\}_{i=1}^N$ drawn i.i.d.\ from $P$, we learn a
-\term{decision rule} mapping contexts to decisions:
+$\{(x_i,\xi_i)\}_{i=1}^N$ drawn i.i.d.\ from $P$, we optimize a
+\term{decision rule} $\hat z:\mathcal X\to Z$ over a hypothesis class
+$\mathcal H$:
 \gap
 \begin{center}$\displaystyle
   \min_{\hat z\in\mathcal H}\
-  \frac1N\sum_{i=1}^N G\bigl(\hat z(x_i),\xi_i\bigr),$\end{center}
-\gap
-\noindent where $\mathcal H$ is a hypothesis class of decision rules
-$\hat z:\mathcal X\to Z$.
+  \frac1N\sum_{i=1}^N G\bigl(\hat z(x_i),\xi_i\bigr).$\end{center}
 \gap
 \end{pblock}
 \vspace{0.9cm}
