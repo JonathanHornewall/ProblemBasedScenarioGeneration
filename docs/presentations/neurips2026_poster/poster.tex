@@ -172,20 +172,19 @@ We provide an existence theorem for decision-optimizing
 interpretation.
 \par\vspace{0.6cm}
 \begin{ptheorem}{Theorem 1 (decision-optimizing scenarios exist)}
-Fix a context $x$, $\mu\ge0$ and a reference scenario $\tilde\xi\in\Xi$
+Fix a context $x$ and a reference scenario $\tilde\xi\in\Xi$
 with $\tilde W=W(\tilde\xi)$ and $\tilde h=h(\tilde\xi)$. Let $z^\#$
-minimize $\E[G_\mu(\cdot,\xi)\mid x]$.\par\smallskip
+minimize $\E[G(\cdot,\xi)\mid x]$.\par\smallskip
 \term{(i) Learning the cost vector.} There exists $q^*$ such that
 \[
-  z^\#\in\argmin_{z\in Z}G_\mu\bigl(z,(\tilde W,\tilde h,q^*)\bigr).
+  z^\#\in\argmin_{z\in Z}G\bigl(z,(\tilde W,\tilde h,q^*)\bigr).
 \]
 \term{(ii) Learning the right-hand side.} If $W(\xi)=\tilde W$ for all
 $\xi\in\Xi$, set $\tilde q_j=\max_{\xi\in\Xi}q_j(\xi)+\delta$ with
 $\delta>0$. There exists $h^*$ such that
 \[
-  z^\#\in\argmin_{z\in Z}G_\mu\bigl(z,(\tilde W,h^*,\tilde q)\bigr).
+  z^\#\in\argmin_{z\in Z}G\bigl(z,(\tilde W,h^*,\tilde q)\bigr).
 \]
-For $\mu>0$ the induced first-stage decision is unique.
 \end{ptheorem}
 \smallprint{Assumptions: compact support with finite conditional
 supports; strictly feasible recourse at strictly positive first-stage
