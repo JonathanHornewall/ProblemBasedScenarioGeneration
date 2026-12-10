@@ -90,6 +90,7 @@
 }
 
 \newcommand{\ours}[1]{{\itshape #1}}
+\newcommand{\homsel}{\textsuperscript{\boldfont\color{pAmber}H}}
 \begin{document}
 \begin{frame}[t]
 \vspace{0.9cm}
@@ -279,13 +280,13 @@ Randomness affects\ldots & $h$ & $W$ & $h$ & $(h,q)$\\
 \midrule
 \multicolumn{5}{@{}l}{\footnotesize\color{pTeal}\boldfont CSP-IPM (ours):
   regularizer / learned vector}\\
-Log-barrier / $h$ & 0.910\sd{0.575} & 7.526\sd{1.633} & 1.441\sd{1.148}
+Log-barrier / $h$ & 0.910\homsel\sd{0.575} & 7.526\homsel\sd{1.633} & 1.441\sd{1.148}
   & 9.376\sd{8.053}\\
 Log-barrier / $q$ & 2.029\sd{0.787} & 7.658\sd{1.714} & 5.523\sd{1.506}
   & 20.413\sd{21.675}\\
 Quadratic / $h$ & \best{\ours{0.806}}\sd{0.545} & \ours{6.906}\sd{3.032}
-  & \best{\ours{1.151}}\sd{0.306} & \best{\ours{1.434}}\sd{0.531}\\
-Quadratic / $q$ & 25.027\sd{8.001} & 10.067\sd{1.737} & 82.560\sd{29.262}
+  & \best{\ours{1.151}}\homsel\sd{0.306} & \best{\ours{1.434}}\sd{0.531}\\
+Quadratic / $q$ & 25.027\homsel\sd{8.001} & 10.067\sd{1.737} & 82.560\homsel\sd{29.262}
   & 38.025\sd{13.739}\\
 \midrule
 \multicolumn{5}{@{}l}{\footnotesize\color{pSlate}\boldfont Baselines}\\
@@ -299,7 +300,7 @@ OLS ER-SAA & 8.845\sd{2.027} & 44.605\sd{3.972} & 10.507\sd{4.294}
   & 9.670\sd{7.967}\\
 \bottomrule
 \end{tabular*}}
-\smallprint{Mean (sample s.d.) over ten confirmation runs; lower is better; \best{bold}: best method; \ours{italic}: best CSP-IPM variant. MSE: scenario
+\smallprint{Mean (sample s.d.) over ten confirmation runs; lower is better; \best{bold}: best method; \ours{italic}: best CSP-IPM variant; \homsel: homotopy selected by validation. MSE: scenario
 prediction by squared error; SAA ignores the context; kNN and OLS ER-SAA
 estimate conditional distributions.}
 \vspace{0.5em}
