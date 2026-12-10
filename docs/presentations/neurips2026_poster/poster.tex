@@ -173,12 +173,12 @@ the contextual distribution of scenarios:
 \gap
 We provide an existence theorem for decision-optimizing
 ``fictitious'' scenarios for our problem class. They may lack a physical
-interpretation.
+interpretation, but induce optimal decisions.
 \par\vspace{0.6cm}
 \begin{ptheorem}{Theorem 1 (decision-optimizing scenarios exist)}
 Fix a context $x$ and a reference scenario $\tilde\xi\in\Xi$
-with $\tilde W=W(\tilde\xi)$ and $\tilde h=h(\tilde\xi)$. Let $z^\#$
-minimize $\E[G(\cdot,\xi)\mid x]$.\par\smallskip
+with $\tilde W=W(\tilde\xi)$ and $\tilde h=h(\tilde\xi)$. Let
+$z^\#\in\argmin_{z\in Z}\E[G(z,\xi)\mid x]$.\par\smallskip
 \term{(i) Learning the cost vector.} There exists $q^*$ such that
 \[
   z^\#\in\argmin_{z\in Z}G\bigl(z,(\tilde W,\tilde h,q^*)\bigr).
