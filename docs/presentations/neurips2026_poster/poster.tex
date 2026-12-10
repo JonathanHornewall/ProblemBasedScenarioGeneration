@@ -146,7 +146,7 @@ parameters for the second stage:
 \gap
 \begin{gather*}
   G(z,\xi)=c^\top z+Q(z,\xi),\qquad Z=\{z\ge0:Az=b\},\\
-  Q(z,\xi)=\min_{\substack{y\ge0\\W(\xi)y=h(\xi)-Tz}}q(\xi)^\top y.
+  Q(z,\xi)=\min_{\{y\ge0\,\mid\,W(\xi)y=h(\xi)-Tz\}}q(\xi)^\top y.
 \end{gather*}
 \gap
 \begin{center}\scalebox{0.92}{\input{figures/twostage.tex}}\end{center}
@@ -206,14 +206,14 @@ To make the training loss differentiable, we add a log-barrier or quadratic
 regularizer:
 \begin{gather*}
   G_{\mu,\rho}(z,\xi)=c^\top z+R_{\mu,\rho}(z)+Q_{\mu,\rho}(z,\xi),\\
-  Q_{\mu,\rho}(z,\xi)=\min_{\substack{y\ge0\\W(\xi)y=h(\xi)-Tz}}
+  Q_{\mu,\rho}(z,\xi)=\min_{\{y\ge0\,\mid\,W(\xi)y=h(\xi)-Tz\}}
     \bigl\{q(\xi)^\top y+R_{\mu,\rho}(y)\bigr\},\\
   R_{\mu,\rho}(v)=\tfrac\rho2\|v\|^2-\mu\sum\nolimits_j\log v_j.
 \end{gather*}
 {\boldfont Remark:} Theorem 1 extends to the regularized problem.
 \end{pblock}
 
-\begin{pblock}[40.22cm]{Theorem 2: Avoiding vanishing gradients via log-barriers}
+\begin{pblock}[40.82cm]{Theorem 2: Avoiding vanishing gradients via log-barriers}
 Differentiability does not guarantee informative gradients. For
 quadratic regularization, they disappear in large regions:
 \gap
