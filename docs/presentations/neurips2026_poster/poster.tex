@@ -144,7 +144,7 @@ parameters for the second stage:
 \gap
 \begin{gather*}
   G(z,\xi)=c^\top z+Q(z,\xi),\qquad Z=\{z\ge0:Az=b\},\\
-  Q(z,\xi)=\min_{\substack{y\ge0\\W_\xi y=h_\xi-Tz}}q_\xi^\top y.
+  Q(z,\xi)=\min_{\substack{y\ge0\\W(\xi)y=h(\xi)-Tz}}q(\xi)^\top y.
 \end{gather*}
 \gap
 \begin{center}\input{figures/twostage.tex}\end{center}
@@ -173,14 +173,14 @@ interpretation.
 \par\vspace{0.6cm}
 \begin{ptheorem}{Theorem 1 (decision-optimizing scenarios exist)}
 Fix a context $x$, $\mu\ge0$ and a reference scenario $\tilde\xi\in\Xi$
-with $\tilde W=W_{\tilde\xi}$ and $\tilde h=h_{\tilde\xi}$. Let $z^\#$
+with $\tilde W=W(\tilde\xi)$ and $\tilde h=h(\tilde\xi)$. Let $z^\#$
 minimize $F_\mu(\cdot\mid x)$.\par\smallskip
 \term{(i) Learning the cost vector.} There exists $q^*$ such that
 \[
   z^\#\in\argmin_{z\in Z}G_\mu\bigl(z,(\tilde W,\tilde h,q^*)\bigr).
 \]
-\term{(ii) Learning the right-hand side.} If $W_\xi=\tilde W$ for all
-$\xi\in\Xi$, set $\tilde q_j=\max_{\xi\in\Xi}(q_\xi)_j+\delta$ with
+\term{(ii) Learning the right-hand side.} If $W(\xi)=\tilde W$ for all
+$\xi\in\Xi$, set $\tilde q_j=\max_{\xi\in\Xi}q_j(\xi)+\delta$ with
 $\delta>0$. There exists $h^*$ such that
 \[
   z^\#\in\argmin_{z\in Z}G_\mu\bigl(z,(\tilde W,h^*,\tilde q)\bigr).
@@ -189,7 +189,7 @@ For $\mu>0$ the induced first-stage decision is unique.
 \end{ptheorem}
 \smallprint{Assumptions: compact support with finite conditional
 supports; strictly feasible recourse at strictly positive first-stage
-decisions; attained stochastic optima; $A$ and $W_\xi$ of full row rank.}
+decisions; attained stochastic optima; $A$ and $W(\xi)$ of full row rank.}
 \gap
 \end{pblock}
 
@@ -202,14 +202,14 @@ To make the training loss differentiable, we add a log-barrier or quadratic
 regularizer:
 \begin{gather*}
   G_{\mu,\rho}(z,\xi)=c^\top z+R_{\mu,\rho}(z)+Q_{\mu,\rho}(z,\xi),\\
-  Q_{\mu,\rho}(z,\xi)=\min_{\substack{y\ge0\\W_\xi y=h_\xi-Tz}}
-    \bigl\{q_\xi^\top y+R_{\mu,\rho}(y)\bigr\},\\
+  Q_{\mu,\rho}(z,\xi)=\min_{\substack{y\ge0\\W(\xi)y=h(\xi)-Tz}}
+    \bigl\{q(\xi)^\top y+R_{\mu,\rho}(y)\bigr\},\\
   R_{\mu,\rho}(v)=\tfrac\rho2\|v\|^2-\mu\sum\nolimits_j\log v_j.
 \end{gather*}
 {\boldfont Remark:} Theorem 1 extends to the regularized problem.
 \end{pblock}
 
-\begin{pblock}[40.17cm]{Avoiding vanishing gradients with log-barriers}
+\begin{pblock}[40.22cm]{Avoiding vanishing gradients with log-barriers}
 Differentiability does not guarantee informative gradients. For
 quadratic regularization, they disappear in large regions:
 \gap
