@@ -1,0 +1,40 @@
+% Schematic of a decision-optimizing scenario (not data): the stochastic
+% program over the conditional scenario distribution and the single-scenario
+% problem for one fictitious scenario share the optimal first-stage decision.
+\begin{tikzpicture}[x=1cm, y=1cm,
+  box/.style={rounded corners=0.3cm, minimum height=2.55cm, inner sep=0.25cm,
+    align=center, font=\small, text width=8.1cm},
+  flow/.style={-{Stealth[length=0.5cm, width=0.46cm]}, line width=0.1cm,
+    pNavy},
+]
+  % conditional scenario distribution
+  \fill[pNavyTint] (2.3,2.95) ellipse (2.4cm and 1.35cm);
+  \foreach \px/\py/\r in {1.1/3.35/0.28, 2.0/2.3/0.36, 2.9/3.65/0.22,
+                          3.5/2.6/0.31, 1.7/3.05/0.19, 2.6/3.0/0.25}
+    \fill[pSlate] (\px,\py) circle (\r);
+  \node[font=\footnotesize, text=pSlate, anchor=north] at (2.3,1.55)
+    {scenarios $\xi\sim P(\cdot\mid x)$};
+  % fictitious scenario
+  \node[star, star points=5, star point ratio=2.3, fill=pAmber,
+    minimum size=1.45cm, inner sep=0pt] at (2.3,-1.45) {};
+  \node[font=\footnotesize, text=pAmber, anchor=north] at (2.3,-2.25)
+    {one fictitious $\xi^*$};
+
+  \node[box, fill=pNavyTint] (sp) at (11.9,2.95)
+    {stochastic program\\[0.2em]$\displaystyle\min_{z\in Z}F_\mu(z\mid x)$};
+  \node[box, fill=pAmberTint] (ss) at (11.9,-1.45)
+    {single-scenario problem\\[0.2em]
+     $\displaystyle\min_{z\in Z}G_\mu(z,\xi^*)$};
+  \draw[flow] (4.85,2.95) -- (sp.west);
+  \draw[flow] (3.3,-1.45) -- (ss.west);
+
+  \node[font=\normalsize, text=pNavy] (z1) at (19.05,2.95) {$z^\#$};
+  \node[font=\normalsize, text=pNavy] (z2) at (19.05,-1.45) {$z^\#$};
+  \draw[flow] (sp.east) -- (z1.west);
+  \draw[flow] (ss.east) -- (z2.west);
+  \draw[pTeal, line width=0.08cm, decorate,
+    decoration={brace, amplitude=0.32cm}]
+    (19.85,3.45) -- (19.85,-1.95)
+    node[midway, right=0.5cm, font=\small, text=pTeal, align=flush left]
+    {same optimal\\first-stage\\decision};
+\end{tikzpicture}

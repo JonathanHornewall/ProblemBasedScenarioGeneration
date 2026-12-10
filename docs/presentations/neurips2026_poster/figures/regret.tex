@@ -1,0 +1,48 @@
+% Analytic one-dimensional illustration (data from make_regret_curves.py):
+% quadratic regularization leaves flat regions with positive regret, while
+% the log-barrier regret is stationary only at the optimum.
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=12.6cm,
+  xmin=-3, xmax=3, ymin=0, ymax=0.8,
+  axis lines=left,
+  axis line style={pSlate, line width=0.08cm,
+    -{Stealth[length=0.45cm, width=0.42cm]}},
+  xtick={0.5}, xticklabels={$\bar q$},
+  ytick={0}, yticklabels={$0$},
+  major tick style={pSlate, line width=0.06cm},
+  major tick length=0.3cm,
+  tick label style={font=\small, text=pSlate},
+  xlabel={predicted cost $\hat q$},
+  ylabel={expected regret},
+  xlabel style={font=\small, text=pSlate, at={(axis description cs:1,0)},
+    anchor=north east, yshift=-0.15cm},
+  ylabel style={font=\small, text=pSlate, at={(axis description cs:0,1)},
+    anchor=south west, rotate=-90, xshift=-0.2cm, yshift=0.25cm},
+  clip=false,
+  every axis plot/.append style={line join=round},
+]
+  \fill[pAmberTint] (axis cs:-3,0) rectangle (axis cs:-1.5,0.78);
+  \fill[pAmberTint] (axis cs:1.5,0) rectangle (axis cs:3,0.78);
+
+  \addplot[pAmber, line width=0.17cm] table[x=q, y=quadratic]
+    {figures/regret_curves.dat};
+  \addplot[pTeal, line width=0.17cm] table[x=q, y=barrier]
+    {figures/regret_curves.dat};
+
+  \node[font=\boldfont\small, text=pAmber, anchor=south]
+    at (axis cs:-2.35,0.685) {quadratic};
+  \node[font=\boldfont\small, text=pTeal, anchor=north]
+    at (axis cs:-2.4,0.43) {log-barrier};
+  \node[font=\small, text=pAmber, align=center]
+    at (axis cs:-2.25,0.19) {flat: zero gradient,\\positive regret};
+  \node[font=\small, text=pAmber, align=center]
+    at (axis cs:2.25,0.43) {flat: zero gradient,\\positive regret};
+
+  \fill[pNavy] (axis cs:0.5,0) circle (0.3cm);
+  \draw[pNavy, line width=0.06cm, -{Stealth[length=0.4cm, width=0.36cm]}]
+    (axis cs:0.15,0.47) -- (axis cs:0.46,0.05);
+  \node[font=\small, text=pNavy, anchor=south]
+    at (axis cs:0.15,0.47) {optimum, $\hat q=\bar q$};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,33 @@
+% Schematic homotopy schedule (not measured data): the regularization
+% coefficient decreases level by level; an optional fine-tuning stage keeps
+% the last coefficient. Drawn narrow to sit beside the card text.
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \def\stepw{2.05}
+  \draw[pSlate, line width=0.07cm, -{Stealth[length=0.4cm, width=0.38cm]}]
+    (0,0) -- (13.0,0);
+  \draw[pSlate, line width=0.07cm, -{Stealth[length=0.4cm, width=0.38cm]}]
+    (0,0) -- (0,5.9);
+  \node[font=\footnotesize, text=pSlate, anchor=north east] at (13.0,-0.2)
+    {training epochs};
+  \node[font=\footnotesize, text=pSlate, anchor=west] at (0.35,5.75)
+    {regularization $\mu$ (log scale)};
+
+  \draw[pTeal, line width=0.16cm, line join=round]
+    (0,4.4) -- (\stepw,4.4) -- (\stepw,3.55) -- (2*\stepw,3.55)
+    -- (2*\stepw,2.7) -- (3*\stepw,2.7) -- (3*\stepw,1.85) -- (4*\stepw,1.85)
+    -- (4*\stepw,1.0) -- (5*\stepw,1.0);
+  \draw[pTeal, line width=0.16cm, dash pattern=on 0.4cm off 0.28cm]
+    (5*\stepw,1.0) -- (12.4,1.0);
+
+  \foreach \s/\y/\l in {1/4.4/{\mu_1}, 2/3.55/{\mu_2}, 3/2.7/{\mu_3},
+                        4/1.85/{\cdots}, 5/1.0/{\mu_S}}
+    \node[font=\small, text=pNavy, anchor=south, inner sep=0.12cm]
+      at ({(\s-0.5)*\stepw},\y) {$\l$};
+  \node[font=\footnotesize, text=pSlate, anchor=south, inner sep=0.12cm]
+    at ({(5*\stepw+12.4)/2},1.0) {fine-tuning};
+
+  \node[font=\footnotesize, text=pTeal, anchor=north east, align=flush right]
+    at (12.9,5.05)
+    {large $\mu$: smooth training\\signal, more bias\\[0.25em]
+     small $\mu$: less bias};
+\end{tikzpicture}

@@ -1,0 +1,201 @@
+% Poster theme for the NeurIPS 2026 poster (140 cm x 90 cm, landscape).
+% Palette follows the NeurIPS recording / UAI talk figures for this paper:
+% navy #142D4E, teal #087F8C, amber #D58827, slate #51637A.
+% Compile with LuaLaTeX (fontspec + unicode-math).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{poster-theme}[2026/12/09 NeurIPS 2026 poster theme]
+
+% ------------------------------------------------------------------ packages
+\RequirePackage{fontspec}
+\RequirePackage{amsmath}
+\RequirePackage{mathtools}
+\RequirePackage{unicode-math}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{qrcode}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.misc,shapes.geometric,
+  decorations.pathreplacing}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\RequirePackage[most]{tcolorbox}
+
+% ------------------------------------------------------------------- colours
+\definecolor{pNavy}{HTML}{142D4E}
+\definecolor{pTeal}{HTML}{087F8C}
+\definecolor{pAmber}{HTML}{D58827}
+\definecolor{pSlate}{HTML}{51637A}
+\definecolor{pInk}{HTML}{1B2633}
+\definecolor{pBg}{HTML}{ECF1F6}
+\definecolor{pTealTint}{HTML}{E2F0F1}
+\definecolor{pAmberTint}{HTML}{FBEFDF}
+\definecolor{pNavyTint}{HTML}{E6ECF3}
+\definecolor{pRule}{HTML}{C9D4E0}
+
+% --------------------------------------------------------------------- fonts
+\setsansfont{Lato}[
+  Extension      = .ttf,
+  UprightFont    = *-Regular,
+  BoldFont       = *-Bold,
+  ItalicFont     = *-Italic,
+  BoldItalicFont = *-BoldItalic,
+  Numbers        = Lining]
+\setmainfont{Lato}[
+  Extension      = .ttf,
+  UprightFont    = *-Regular,
+  BoldFont       = *-Bold,
+  ItalicFont     = *-Italic,
+  BoldItalicFont = *-BoldItalic,
+  Numbers        = Lining]
+\newfontfamily\heavyfont{Lato}[Extension=.ttf, UprightFont=*-Black,
+  ItalicFont=*-BlackItalic, Numbers=Lining]
+\newfontfamily\boldfont{Lato}[Extension=.ttf, UprightFont=*-Bold,
+  ItalicFont=*-BoldItalic, Numbers=Lining]
+\newfontfamily\semifont{Lato}[Extension=.ttf, UprightFont=*-Semibold,
+  ItalicFont=*-SemiboldItalic, Numbers=Lining]
+% The Book weight of New Computer Modern is heavier than Latin Modern and
+% sits better next to Lato at poster sizes.
+\setmathfont{NewCMMath-Book.otf}
+
+% -------------------------------------------------------------------- beamer
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0pt, text margin right=0pt}
+\setbeamercolor{background canvas}{bg=pBg}
+\setbeamercolor{normal text}{fg=pInk}
+\setbeamercolor{structure}{fg=pTeal}
+\setbeamercolor{alerted text}{fg=pAmber}
+\setbeamerfont{normal text}{family=\sffamily}
+
+\setbeamertemplate{itemize item}{%
+  \raisebox{0.16em}{\tikz\fill[pTeal] (0,0) circle (0.21em);}}
+\setbeamertemplate{itemize subitem}{%
+  \raisebox{0.2em}{\tikz\fill[pSlate] (0,0) circle (0.15em);}}
+\setbeamertemplate{enumerate item}{%
+  \tikz[baseline=(n.base)]\node[circle, fill=pTeal, text=white,
+    inner sep=0pt, minimum size=1.05em, font=\boldfont\footnotesize] (n)
+    {\insertenumlabel};}
+\setlength{\leftmargini}{1.05em}
+\setlength{\leftmarginii}{1.0em}
+\setlength{\labelsep}{0.45em}
+\addtobeamertemplate{itemize/enumerate body begin}{}{%
+  \setlength{\itemsep}{0.42em}\setlength{\parskip}{0pt}}
+
+% -------------------------------------------------------- inline highlights
+\newcommand{\key}[1]{{\boldfont\color{pTeal}#1}}
+\newcommand{\warn}[1]{{\boldfont\color{pAmber}#1}}
+\newcommand{\term}[1]{{\boldfont #1}}
+\newcommand{\pcite}[1]{{\color{pSlate}(#1)}}
+
+% ----------------------------------------------------------- section header
+% \postersection{number}{title}: amber disc, navy title, rule to the edge.
+\newcommand{\postersection}[2]{%
+  \par\noindent
+  \begin{tikzpicture}[baseline=(n.base)]
+    \node[circle, fill=pAmber, text=white, minimum size=2.4cm,
+      inner sep=0pt, font=\heavyfont\Huge] (n) at (0,0) {#1};
+    \node[anchor=west, text=pNavy, font=\heavyfont\Huge, inner sep=0pt]
+      (t) at ($(n.east)+(0.75cm,0)$) {#2};
+    \draw[pNavy, line width=0.16cm]
+      ($(t.east)+(0.9cm,0)$) -- (\linewidth-1.3cm,0);
+  \end{tikzpicture}\par
+  \vspace{0.75cm}}
+
+% ------------------------------------------------------------------- cards
+\tcbset{
+  postercard/.style={enhanced, colback=white, frame hidden, arc=0.55cm,
+    left=1.15cm, right=1.15cm, top=0.8cm, bottom=0.85cm,
+    before skip=0pt, after skip=0.9cm, width=\linewidth,
+    fontupper=\normalsize, halign=left}}
+
+% Posters read better without hyphenated line breaks.
+\hyphenpenalty=10000
+
+% Compact display spacing at poster sizes.
+\g@addto@macro\normalsize{%
+  \setlength\abovedisplayskip{0.55em plus 0.15em minus 0.15em}%
+  \setlength\belowdisplayskip{0.55em plus 0.15em minus 0.15em}%
+  \setlength\abovedisplayshortskip{0.3em plus 0.15em}%
+  \setlength\belowdisplayshortskip{0.4em plus 0.15em minus 0.1em}}
+
+% Cards. The optional argument fixes the height of the card body, so the
+% last card of each column can end on a common line (such a card gets no
+% space below it); \gap marks where the extra height goes (it is zero in
+% cards of natural height).
+\newcommand{\gap}{\par\vspace{\stretch{1}}}
+\newcommand{\pcard@after}[1]{%
+  \IfValueTF{#1}{\def\pcard@skip{0pt}}{\def\pcard@skip{0.9cm}}}
+\NewDocumentEnvironment{pcard}{o}{%
+  \pcard@after{#1}%
+  \begin{tcolorbox}[postercard, after skip=\pcard@skip]
+  \IfValueT{#1}{\begin{minipage}[t][#1][s]{\linewidth}\raggedright}%
+}{%
+  \IfValueT{#1}{\end{minipage}}%
+  \end{tcolorbox}}
+
+\NewDocumentEnvironment{pblock}{o m}{%
+  \pcard@after{#1}%
+  \begin{tcolorbox}[postercard, after skip=\pcard@skip]
+  {\raggedright\boldfont\LARGE\color{pNavy}#2\par}%
+  \vspace{0.3em}{\color{pTeal}\rule{3.4cm}{0.2cm}}\par\vspace{0.5em}%
+  \IfValueT{#1}{\begin{minipage}[t][#1][s]{\linewidth}\raggedright}%
+}{%
+  \IfValueT{#1}{\end{minipage}}%
+  \end{tcolorbox}}
+
+% Theorem and remark boxes inside cards.
+\newtcolorbox{ptheorem}[1]{enhanced, colback=pTealTint, frame hidden,
+  sharp corners=west, arc=0.4cm,
+  overlay={\fill[pTeal] (frame.south west) rectangle
+    ([xshift=0.36cm]frame.north west);},
+  left=1.05cm, right=0.85cm, top=0.65cm, bottom=0.7cm,
+  before skip=0.55em, after skip=0.55em, halign=left,
+  title={#1}, attach title to upper={\par\vspace{0.3em}},
+  fonttitle=\boldfont\large, coltitle=pTeal}
+
+\newtcolorbox{pcallout}{enhanced, colback=pAmberTint, frame hidden,
+  sharp corners=west, arc=0.4cm,
+  overlay={\fill[pAmber] (frame.south west) rectangle
+    ([xshift=0.36cm]frame.north west);},
+  left=1.05cm, right=0.85cm, top=0.55cm, bottom=0.6cm,
+  before skip=0.55em, after skip=0.55em, halign=left}
+
+% Small print (assumptions, captions, caveats).
+\newcommand{\smallprint}[1]{{\small\color{pSlate}#1\par}}
+
+% ------------------------------------------------------------ table helpers
+\newcommand{\sd}[1]{{\footnotesize\color{pSlate}\,(#1)}}
+\newcommand{\best}[1]{{\boldfont\color{pTeal}#1}}
+
+% ----------------------------------------------------- headline and footline
+% The poster defines \posterheader and \posterfooter (TikZ commands drawn in
+% coordinates of centimetres from the bottom-left corner of each band).
+\newlength{\headerheight}
+\newlength{\stripheight}
+\newlength{\footerheight}
+\setlength{\headerheight}{12.4cm}
+\setlength{\stripheight}{3.6cm}
+\setlength{\footerheight}{2.9cm}
+
+\setbeamertemplate{headline}{%
+  \leavevmode
+  \begin{tikzpicture}[x=1cm, y=1cm]
+    \useasboundingbox (0,-\stripheight) rectangle (\paperwidth,\headerheight);
+    \fill[white] (0,0) rectangle (\paperwidth,\headerheight);
+    \fill[pNavy] (0,-\stripheight) rectangle (\paperwidth,0);
+    \fill[pTeal] (0,-0.25) rectangle (\paperwidth,0);
+    \posterheader
+  \end{tikzpicture}%
+}
+
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \begin{tikzpicture}[x=1cm, y=1cm]
+    \useasboundingbox (0,0) rectangle (\paperwidth,\footerheight);
+    \fill[pNavy] (0,0) rectangle (\paperwidth,\footerheight);
+    \posterfooter
+  \end{tikzpicture}%
+}
+
+\endinput

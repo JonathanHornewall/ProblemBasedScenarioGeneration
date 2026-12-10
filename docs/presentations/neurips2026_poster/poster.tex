@@ -1,0 +1,394 @@
+% !TEX program = lualatex
+% NeurIPS 2026 poster (Atlanta), main conference format: 140 cm x 90 cm,
+% landscape. Build: `latexmk poster.tex` (see latexmkrc; LuaLaTeX).
+% Content follows the camera-ready paper (OpenReview submission 28866);
+% table values are copied from its Tables 1 and 2.
+\documentclass[final,t]{beamer}
+\usepackage[size=custom, width=140, height=90, scale=1.0]{beamerposter}
+\usepackage{poster-theme}
+
+\graphicspath{{assets/logos/}{figures/}}
+
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\E}{\mathbb{E}}
+
+\newcommand{\paperurl}{https://openreview.net/forum?id=dPKq7jP43J}
+
+% ---------------------------------------------------------------- layout
+\newlength{\outermargin}\setlength{\outermargin}{2.0cm}
+\newlength{\gutter}\setlength{\gutter}{1.8cm}
+% 2.0 + 35.05 + 1.8 + 61.0 + 1.8 + 36.35 + 2.0 = 140 cm
+\newlength{\colI}\setlength{\colI}{35.05cm}       % introduction
+\newlength{\colA}\setlength{\colA}{29.6cm}        % theory columns
+\newlength{\colB}\setlength{\colB}{36.35cm}       % methodology, results
+\newlength{\theorywidth}\setlength{\theorywidth}{61.0cm} % 2 colA + gutter
+
+% ---------------------------------------------------------------- header
+% TikZ's align=left fixes the word space to a third of the surrounding em,
+% so header text uses align=flush left to keep each font's own spacing.
+\newcommand{\stripitem}[4]{% #1 slot start (cm), #2 number, #3 lead, #4 text
+  \node[circle, fill=pAmber, text=white, minimum size=2.0cm, inner sep=0pt,
+    font=\heavyfont\LARGE] (s#2) at ({#1+1.0},-1.85) {#2};
+  \node[anchor=west, text width=39.9cm, align=flush left, text=white,
+    font=\large, inner sep=0pt] at ({#1+2.55},-1.85)
+    {{\boldfont #3}\enspace#4};}
+
+\newcommand{\posterheader}{%
+  % conference
+  \node[anchor=west, inner sep=0pt] (neurips) at (2.0,7.35)
+    {\includegraphics[width=14.2cm]{neurips.pdf}};
+  \node[anchor=north west, inner sep=0pt, text=pSlate,
+    font=\boldfont\LARGE] at ($(neurips.south west)+(4.4,-0.3)$)
+    {2026\enspace\textperiodcentered\enspace Atlanta};
+  % title, authors, affiliations
+  \node[anchor=west, inner sep=0pt, text width=86cm, align=flush left]
+    at (20.0,6.2) {%
+    {\heavyfont\fontsize{84}{96}\selectfont\color{pNavy}%
+      Decision-focused learning for scenario generation\\
+      in contextual stochastic programming\par}%
+    \vspace{0.7cm}%
+    {\boldfont\fontsize{44}{52}\selectfont\color{pInk}%
+      Jonathan Hornewall\textsuperscript{1}\hspace{1.5em}%
+      Tito Homem-de-Mello\textsuperscript{2}\hspace{1.5em}%
+      Vincent Leclère\textsuperscript{1}\par}%
+    \vspace{0.3cm}%
+    {\fontsize{31}{38}\selectfont\color{pSlate}%
+      \textsuperscript{1}CERMICS, ENPC, Institut Polytechnique de Paris%
+      \hspace{1.4em}\textsuperscript{2}Universidad Adolfo Ibáñez\par}};
+  % institutions
+  \node[anchor=north east, inner sep=0pt] (enpc) at (125.0,11.6)
+    {\includegraphics[height=4.5cm]{enpc_ipparis.png}};
+  \node[anchor=south east, inner sep=0pt] (uai) at (125.0,0.95)
+    {\includegraphics[height=5.0cm]{uai_crest.png}};
+  \node[anchor=south east, inner sep=0pt] at ($(uai.south west)+(-1.2,0.7)$)
+    {\includegraphics[height=3.5cm]{cermics.png}};
+  % QR code to the paper
+  \node[anchor=north east, inner sep=0pt] (qr) at (138.0,11.6)
+    {\qrcode[height=8.7cm]{\paperurl}};
+  \node[anchor=north, text=pSlate, font=\boldfont\small]
+    at ($(qr.south)+(0,-0.35)$) {Paper on OpenReview};
+  % contribution strip
+  \foreach \x in {47.33,92.67}
+    \draw[white, opacity=0.3, line width=0.06cm] (\x,-0.65) -- (\x,-3.05);
+  \stripitem{2.0}{1}{Existence.}{A single fictitious scenario can induce an
+    optimal decision of a contextual linear recourse problem.}
+  \stripitem{47.33}{2}{Invexity.}{With log-barrier regularization, a zero
+    regret gradient in $\hat h$ or in $\hat q$ certifies an optimal decision.}
+  \stripitem{92.67}{3}{Homotopy training.}{Inspired by interior-point
+    methods: start with strong regularization, then reduce it.}
+}
+
+\newcommand{\posterfooter}{%
+  \node[anchor=west, text width=101cm, align=flush left, inner sep=0pt,
+    text=white, font=\scriptsize] at (2.0,1.45) {%
+    {\boldfont References.}\enspace
+    Bengio, Frejinger, Lodi, Patel, Sankaranarayanan (2020), CPAIOR.\enspace
+    Birge \& Louveaux (2011), \textit{Introduction to Stochastic
+    Programming}, Springer.\enspace
+    Estes \& Richard (2023), INFORMS J.\ Optim.\enspace
+    Homem-de-Mello, Valencia, Lagos, Lagos (2024), arXiv:2411.03520.\enspace
+    Mandi \& Guns (2020), NeurIPS.\enspace
+    Mandi, Mahmutogullari, Berden, Guns (2025), arXiv:2508.11365.\enspace
+    Veviurko, Böhmer, de Weerdt (2024), arXiv:2307.16304.\enspace
+    Wright (1997), \textit{Primal-Dual Interior-Point Methods}, SIAM.};
+  \node[anchor=east, align=flush right, inner sep=0pt, text=white,
+    font=\small] at (138.0,1.45) {%
+    jonathan.hornewall@enpc.fr\\[0.15em]
+    github.com/JonathanHornewall/neurips-scenario-dfl};
+}
+
+\begin{document}
+\begin{frame}[t]
+\vspace{0.9cm}
+\begin{columns}[t, totalwidth=\paperwidth]
+\begin{column}{\outermargin}\end{column}
+
+% ===================================================== 1. Introduction
+\begin{column}{\colI}
+\postersection{1}{Introduction}
+
+\begin{pblock}{Contextual optimization}
+A contextual optimization problem is a decision problem with unknown
+parameters $\xi\in\Xi$, where a decision $z\in Z$ must be made based on
+covariates $x\in\mathcal X$ that correlate with the parameters,
+$(x,\xi)\sim P$. Covariates are called \term{contexts} and the parameters
+\term{scenarios}. From samples of $P$, the learning problem is to find an
+optimal \term{decision rule} mapping contexts to decisions:
+\[
+  \min_{\hat z:\,\mathcal X\to Z}\
+  \E_{(x,\xi)\sim P}\bigl[G(\hat z(x),\xi)\bigr],
+\]
+solved by $z^\#(x)\in\argmin_{z\in Z}F(z\mid x)$, with
+$F(z\mid x)=\E[G(z,\xi)\mid x]$.
+\end{pblock}
+
+\begin{pblock}{Decision-focused learning}
+Machine-learning models struggle to learn decisions when the constraints
+defining $Z$ are challenging. An alternative is to learn scenario
+predictions $\hat\xi:\mathcal X\to\Xi$, then solve the predicted problem:
+$z(\hat\xi)\in\argmin_{z\in Z}G(z,\hat\xi)$.
+\key{Decision-focused learning} (DFL) trains $\hat\xi$ to generate
+scenarios that minimize the \term{decision-regret}:
+\[
+  L(\hat\xi\mid x)
+  =\E\bigl[G\bigl(z(\hat\xi),\xi\bigr)-G\bigl(z^\#(x),\xi\bigr)\bigm| x\bigr]
+  \ \ge 0.
+\]
+\begin{center}\input{figures/pipeline.tex}\end{center}
+\end{pblock}
+
+\begin{pblock}{Contextual linear recourse problems}
+A subclass of contextual optimization problems with a rich literature and
+essential applications, notably in energy. A first-stage decision
+$z\in Z$ is made based on the observed context $x$; a second-stage,
+corrective decision $y\in Y(z,\xi)$ is made after the fact, when the
+scenario is observed. A scenario $\xi=(W_\xi,h_\xi,q_\xi)$ consists of a
+constraint matrix, a right-hand-side vector and a cost vector; together
+with the first-stage decision, it determines the constraints on the
+second-stage decision \pcite{notation of Birge \& Louveaux, 2011}:
+\begin{gather*}
+  G(z,\xi)=c^\top z+Q(z,\xi),\qquad
+  Q(z,\xi)=\min_{y\in Y(z,\xi)}q_\xi^\top y,\\
+  Z=\{z\ge0:Az=b\},\qquad Y(z,\xi)=\{y\ge0:W_\xi y=h_\xi-Tz\}.
+\end{gather*}
+\end{pblock}
+
+\begin{pblock}[8.38cm]{Log-barrier regularization}
+We use the log-barrier regularized problem, defined by regularizing
+$G$~and~$Q$:
+\begin{gather*}
+  G_\mu(z,\xi)=c^\top z-\mu\sum\nolimits_j\log z_j+Q_\mu(z,\xi),\\
+  Q_\mu(z,\xi)=\min_{y\in Y(z,\xi)}
+    \Bigl\{q_\xi^\top y-\mu\sum\nolimits_k\log y_k\Bigr\}.
+\end{gather*}
+With $F_\mu(z\mid x)=\E[G_\mu(z,\xi)\mid x]$, the induced decision
+$z_\mu(\hat\xi)=\argmin_{z\in Z}G_\mu(z,\hat\xi)$ is unique for $\mu>0$;
+$\mu=0$ recovers the linear program.
+\gap
+\end{pblock}
+\end{column}
+
+\begin{column}{\gutter}\end{column}
+
+% ======================================== 2. Theoretical contributions
+\begin{column}{\theorywidth}
+\postersection{2}{Theoretical contributions}
+\begin{columns}[t, totalwidth=\theorywidth]
+\begin{column}{\colA}
+
+\begin{pblock}[57.07cm]{Existence of decision-optimizing scenarios}
+To obtain optimal decisions via DFL, decision-optimizing scenarios must
+exist. For a context $x$, a \key{decision-optimizing scenario} $\xi^*$
+induces an optimal first-stage decision $z^\#$ that is also optimal for
+the contextual distribution of scenarios:
+\gap
+\begin{center}\input{figures/existence.tex}\end{center}
+\gap
+Bengio et al.\ (2020) formalized the existence question as a conjecture,
+and several papers have given partial answers
+\pcite{Estes \& Richard, 2023; Homem-de-Mello et al., 2024}. For
+contextual linear recourse problems, our theorem gives a comprehensive
+answer:
+\gap
+\begin{ptheorem}{Theorem 1 (decision-optimizing scenarios exist)}
+Fix a context $x$, $\mu\ge0$ and a reference scenario $\tilde\xi\in\Xi$
+with $\tilde W=W_{\tilde\xi}$ and $\tilde h=h_{\tilde\xi}$. Let $z^\#$
+minimize $F_\mu(\cdot\mid x)$.\par\smallskip
+\term{(i) Learning the cost vector.} There exists $q^*$ such that
+\[
+  z^\#\in\argmin_{z\in Z}G_\mu\bigl(z,(\tilde W,\tilde h,q^*)\bigr).
+\]
+\term{(ii) Learning the right-hand side.} If $W_\xi=\tilde W$ for all
+$\xi\in\Xi$, set $\tilde q_j=\max_{\xi\in\Xi}(q_\xi)_j+\delta$ with
+$\delta>0$. There exists $h^*$ such that
+\[
+  z^\#\in\argmin_{z\in Z}G_\mu\bigl(z,(\tilde W,h^*,\tilde q)\bigr).
+\]
+For $\mu>0$ the induced first-stage decision is unique.
+\end{ptheorem}
+\smallprint{Assumptions: compact support with finite conditional
+supports; strictly feasible recourse at strictly positive first-stage
+decisions; attained stochastic optima; $A$ and $W_\xi$ of full row rank.}
+\vspace{0.35em}
+\gap
+\begin{itemize}
+\item By setting $\mu=0$, the theorem covers non-regularized linear
+  programs. It holds for more general regularizers:
+  $R_{\mu,\rho}(v)=\frac\rho2\|v\|^2-\mu\sum_j\log v_j$, which includes
+  quadratic regularization.
+\item The learned component need not match the pattern of randomness in
+  the problem: predicting the right-hand side $\hat h$ can learn optimal
+  decisions of problems with random second-stage costs $q$, and predicting
+  $\hat q$ works even when $h$ and $W$ are random.
+\item The scenario $\xi^*$ is fictitious: it need not lie in the support
+  of $P$. The proof is constructive, through the probability-weighted
+  recourse multiplier $\bar\lambda=\sum_\xi p_x(\xi)\lambda_\xi$; for
+  $\mu=0$, $q^*=\tilde W^\top\bar\lambda$ and $h^*=Tz^\#$.
+\item Counterexamples delineate the scope: the guarantee can fail if only
+  some coordinates are learned, if $T$ is random, or if $W$ is random when
+  learning $h$.
+\end{itemize}
+\gap
+\end{pblock}
+
+\end{column}
+\begin{column}{\gutter}\end{column}
+\begin{column}{\colA}
+
+\begin{pblock}[57.25cm]{Log-barrier regularization resolves the
+vanishing-gradient pathology}
+The decision map $z(\hat\xi)$ is non-differentiable: piecewise constant
+in $\hat q$ and with kinks in $\hat h$. To enable back-propagation, we
+regularize the decision-regret with a log-barrier, as in classical
+interior-point methods \pcite{cf.\ Mandi \& Guns, 2020}:
+\[
+  L_\mu(\hat\xi\mid x)=\E\bigl[G_\mu\bigl(z_\mu(\hat\xi),\xi\bigr)
+    -G_\mu\bigl(z_\mu^\#(x),\xi\bigr)\bigm| x\bigr],
+\]
+where $z_\mu^\#(x)$ minimizes $F_\mu(\cdot\mid x)$. Classical theory
+bounds the bias introduced by the regularizer ($n_1$, $n_2$: numbers of
+first- and second-stage variables):
+\[
+  0\le F\bigl(z_\mu^\#(x)\mid x\bigr)-F\bigl(z^\#(x)\mid x\bigr)
+  \le\mu\,(n_1+n_2).
+\]
+Regularization makes the decision-regret differentiable, but gradients may
+still be zero and uninformative in large regions. This known pathology
+limits the reliability of generic differentiable optimization layers,
+justifying specialized convex surrogates
+\pcite{Veviurko et al., 2024; Mandi et al., 2025}.
+\gap
+\begin{center}\input{figures/regret.tex}\end{center}
+\smallprint{Analytic illustration: one decision $z\in[0,1]$, true expected
+cost $\bar q=0.5$, predicted cost $\hat q$; quadratic ($\rho=1.5$) and
+log-barrier ($\mu=0.25$) regularization, each evaluated with the matching
+regularized objective.}
+\vspace{0.45em}
+\gap
+Log-barrier regularization gives a \key{generalized convexity} guarantee:
+the expected regret is componentwise invex in $\hat h$ and $\hat q$. If its
+derivative with respect to either vector vanishes, the scenario is
+decision-optimizing:
+\gap
+\begin{ptheorem}{Theorem 2 (componentwise invexity)}
+Fix $x$, $\mu>0$ and a full-row-rank $\tilde W$. For every prediction
+\mbox{$\hat\xi=(\tilde W,\hat h,\hat q)$} whose single-scenario problem has a
+finite, attained optimum,
+\begin{align*}
+  \nabla_{\hat h}L_\mu(\hat\xi\mid x)=0
+  &\iff\nabla_{\hat q}L_\mu(\hat\xi\mid x)=0\\
+  &\iff z_\mu(\hat\xi)=z_\mu^\#(x)\iff L_\mu(\hat\xi\mid x)=0.
+\end{align*}
+Every stationary point in either complete vector is a global minimizer.
+\end{ptheorem}
+\smallprint{The guarantee concerns predictions, not network weights, and
+uses the same $\mu$ in the decision problem and in the regret.}
+\gap
+\end{pblock}
+
+\end{column}
+\end{columns}
+\end{column}
+
+\begin{column}{\gutter}\end{column}
+
+% ======================================== 3. Practice, 4. Conclusion
+\begin{column}{\colB}
+\postersection{3}{Practical methodology}
+
+\begin{pblock}{Homotopy training}
+\begin{minipage}[c]{19.9cm}\raggedright
+To reduce the regularizer bias, we apply a homotopy training technique
+inspired by classical interior-point methods \pcite{Wright, 1997}. During
+training, regularization is initiated at a large value and then
+progressively reduced, $\mu_1>\mu_2>\dots>\mu_S$. We call the method
+\key{CSP-IPM}.
+\end{minipage}\hfill
+\begin{minipage}[c]{13.3cm}\input{figures/homotopy.tex}\end{minipage}
+\end{pblock}
+
+\begin{pblock}{Test decision-regret}
+{\boldfont\color{pNavy}Contextual linear recourse benchmarks: relative
+regret (\%)}\par\vspace{0.15em}
+{\small\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.1}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \shortstack[r]{Resource\\allocation} & \shortstack[r]{Random\\yield}
+ & \shortstack[r]{Shipment\\$h$} & \shortstack[r]{Shipment\\$h,q$}\\
+\midrule
+\multicolumn{5}{@{}l}{\footnotesize\color{pTeal}\boldfont CSP-IPM (ours):
+  regularizer / learned vector}\\
+Log-barrier / $h$ & 0.910\sd{0.575} & 7.526\sd{1.633} & 1.441\sd{1.148}
+  & 9.376\sd{8.053}\\
+Log-barrier / $q$ & 2.029\sd{0.787} & 7.658\sd{1.714} & 5.523\sd{1.506}
+  & 20.413\sd{21.675}\\
+Quadratic / $h$ & \best{0.806}\sd{0.545} & 6.906\sd{3.032}
+  & \best{1.151}\sd{0.306} & \best{1.434}\sd{0.531}\\
+Quadratic / $q$ & 25.027\sd{8.001} & 10.067\sd{1.737} & 82.560\sd{29.262}
+  & 38.025\sd{13.739}\\
+\midrule
+\multicolumn{5}{@{}l}{\footnotesize\color{pSlate}\boldfont Baselines}\\
+MSE & 3.358\sd{1.842} & 32.133\sd{5.797} & 9.424\sd{3.128}
+  & 19.101\sd{9.752}\\
+kNN & 6.779\sd{2.793} & \best{5.024}\sd{1.333} & 8.401\sd{5.543}
+  & 10.442\sd{8.010}\\
+SAA & 31.977\sd{4.512} & 22.361\sd{2.137} & 39.761\sd{10.831}
+  & 15.315\sd{8.052}\\
+OLS ER-SAA & 8.845\sd{2.027} & 44.605\sd{3.972} & 10.507\sd{4.294}
+  & 9.670\sd{7.967}\\
+\bottomrule
+\end{tabular*}}
+\smallprint{Mean (sample s.d.) over ten confirmation runs on the original
+objective; lower is better, \best{bold}: lowest mean. MSE: scenario
+prediction by squared error; SAA ignores the context; kNN and OLS ER-SAA
+estimate conditional distributions. Shipment $q$-learning uses the paper's
+$\lambda$ parametrization.}
+\vspace{0.5em}
+{\boldfont\color{pNavy}Cost-learning benchmarks: absolute regret}
+\par\vspace{0.15em}
+{\small\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.1}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+ & Knapsack & OPF\\
+\midrule
+Log-barrier + homotopy & 0.302\sd{0.034} & \best{2.940}\sd{0.308}\\
+Log-barrier + fixed regularization & 0.362\sd{0.062} & 3.589\sd{0.448}\\
+Standard quadratic regularization & 0.465\sd{0.121} & 13.042\sd{1.742}\\
+Quadratic + objective regularization + homotopy & \best{0.238}\sd{0.034}
+  & 11.317\sd{1.769}\\
+\bottomrule
+\end{tabular*}}
+\vspace{0.5em}
+\begin{itemize}
+\item Learning $h$ gives lower mean regret than learning $q$ for both
+  regularizers on every recourse benchmark. The best variant beats all
+  baselines on resource allocation and both shipment problems; kNN is best
+  on random yield.
+\item Homotopy lowers log-barrier regret on both cost-learning benchmarks.
+\end{itemize}
+\end{pblock}
+
+\postersection{4}{Conclusion}
+\begin{pcard}[11.52cm]
+\gap
+\begin{itemize}\setlength{\itemsep}{0.42em plus 1fill}
+\item Previous DFL literature has mostly focused on linear programs with
+  random costs. We extend it to the richer class of
+  \key{contextual linear recourse problems}.
+\item Our existence results have broader relevance for stochastic
+  programming, answering a conjecture by Bengio et al.\ (2020) for linear
+  recourse problems.
+\item Our generalized-convexity theorem for log-barrier regularization
+  resolves a known pathology of generic differentiable optimization
+  layers, narrowing the gap between them and specialized convex DFL losses.
+\item Future work: more scalable methods, convex regret surrogates, and
+  problems with integer variables.
+\end{itemize}
+\gap
+\end{pcard}
+\end{column}
+
+\begin{column}{\outermargin}\end{column}
+\end{columns}
+\end{frame}
+\end{document}
