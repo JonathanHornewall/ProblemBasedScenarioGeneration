@@ -222,7 +222,7 @@ regularized objective.}
 \vspace{0.45em}
 \gap
 Log-barrier regularization gives a \key{generalized convexity} guarantee.
-If the derivative is zero with respect to either $\hat q$ or $\hat h$, the
+If the derivative is zero with respect to either the cost $\hat q$ or the right-hand side $\hat h$, the
 induced decision is optimal:
 \gap
 \begin{ptheorem}{Theorem 2 (componentwise invexity)}
@@ -328,10 +328,9 @@ Quadratic + objective regularization + homotopy & \best{0.238}\sd{0.034}
 \begin{pcard}[11.52cm]
 \gap
 \begin{itemize}\setlength{\itemsep}{0.42em plus 1fill}
-\item Previous DFL literature has mostly focused on contextual linear programs
-  (LPs with random costs). We extend it to the richer class of
+\item We give a framework for extending DFL to
   \key{contextual linear recourse problems}.
-\item Our existence results have broader relevance for stochastic
+\item Our existence guarantee for decision-optimizing scenarios has broader relevance for stochastic
   programming, answering a conjecture by Bengio et al.\ (2020) for linear
   recourse problems.
 \item Our generalized-convexity theorem for log-barrier regularization
