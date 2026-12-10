@@ -197,7 +197,7 @@ decisions; attained stochastic optima; $A$ and $W_\xi$ of full row rank.}
 \begin{column}{\colA}
 
 \begin{pblock}[57.07cm]{Making decision-regret\newline differentiable via regularization}
-To enable back-propagation, we add a log-barrier or quadratic
+To make the training loss differentiable, we add a log-barrier or quadratic
 regularizer:
 \begin{gather*}
   G_{\mu,\rho}(z,\xi)=c^\top z+R_{\mu,\rho}(z)+Q_{\mu,\rho}(z,\xi),\\
