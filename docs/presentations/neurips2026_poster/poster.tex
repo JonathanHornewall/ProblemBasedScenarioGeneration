@@ -318,10 +318,8 @@ Quadratic + objective regularization + homotopy & \best{0.238}\sd{0.034}
 \end{tabular*}}
 \vspace{0.5em}
 \begin{itemize}
-\item Learning $h$ gives lower mean regret than learning $q$ for both
-  regularizers on every recourse benchmark. The best variant beats all
-  baselines on resource allocation and both shipment problems; kNN is best
-  on random yield.
+\item Learning $h$ outperforms learning $q$ on these benchmarks.
+\item CSP-IPM beats the baselines on each benchmark except random yield.
 \item Log-barrier regularization performs better when learning $q$.
 \item The contextual LP benchmarks show the benefit of the homotopy and
   log-barrier.
@@ -329,7 +327,7 @@ Quadratic + objective regularization + homotopy & \best{0.238}\sd{0.034}
 \end{pblock}
 
 \postersection{4}{Conclusion}
-\begin{pcard}[9.39cm]
+\begin{pcard}[10.34cm]
 \gap
 \begin{itemize}\setlength{\itemsep}{0.42em plus 1fill}
 \item We give a framework for extending DFL to
