@@ -128,7 +128,7 @@ to \term{decision-regret}:
 \gap
 \begin{center}$\displaystyle
   \min_{\hat\xi\in\mathcal H_\xi}\
-  \frac1N\sum_{i=1}^N \Bigl[G\bigl(z(\hat\xi(x_i)),\xi_i\bigr)
+  \frac1N\sum_{i=1}^N \Bigl[G\bigl(\hat z(\hat\xi(x_i)),\xi_i\bigr)
     -\min_{z\in Z}G(z,\xi_i)\Bigr].$\end{center}
 \gap
 \begin{center}\resizebox{\linewidth}{!}{\input{figures/pipeline.tex}}\end{center}
@@ -189,8 +189,9 @@ $\delta>0$. There exists $h^*$ such that
 \]
 \end{ptheorem}
 \smallprint{Assumptions: compact support with finite conditional
-supports; strictly feasible recourse at strictly positive first-stage
-decisions; attained stochastic optima; $A$ and $W(\xi)$ of full row rank.}
+supports; attained stochastic optima; $A$ and $W(\xi)$ of full row rank.
+\textit{For the regularized problem:} strictly feasible recourse at
+strictly positive first-stage decisions.}
 \gap
 \end{pblock}
 
@@ -228,18 +229,18 @@ induced decision is optimal:
 \begin{ptheorem}{Theorem 2 (componentwise invexity)}
 Fix $x$, $\mu>0$, $\rho\ge0$ and a full-row-rank $\tilde W$. Let
 \[
-  L_{\mu,\rho}(\hat\xi\mid x)=\E\bigl[G_{\mu,\rho}\bigl(z_{\mu,\rho}(\hat\xi),\xi\bigr)\bigm| x\bigr]
+  L_{\mu,\rho}(\hat\xi\mid x)=\E\bigl[G_{\mu,\rho}\bigl(\hat z_{\mu,\rho}(\hat\xi),\xi\bigr)\bigm| x\bigr]
     -\min_{z\in Z}\E\bigl[G_{\mu,\rho}(z,\xi)\bigm| x\bigr].
 \]
 For every prediction \mbox{$\hat\xi=(\tilde W,\hat h,\hat q)$},
 \begin{align*}
   &\nabla_{\hat h}L_{\mu,\rho}(\hat\xi\mid x)=0\\
   \iff{}&\nabla_{\hat q}L_{\mu,\rho}(\hat\xi\mid x)=0\\
-  \iff{}&\hat\xi\text{ minimizes }L_{\mu,\rho}(\cdot\mid x).
+  \iff{}&\hat\xi\in\argmin_{\xi}L_{\mu,\rho}(\xi\mid x)\\
+  \iff{}&L_{\mu,\rho}(\hat\xi\mid x)=0.
 \end{align*}
 \end{ptheorem}
-\smallprint{Assumptions: as for Theorem 1; the regularized single-scenario
-problems for $\tilde\xi$ and $\hat\xi$ have finite, attained optima.}
+\smallprint{Assumptions: as for Theorem 1.}
 \gap
 \end{pblock}
 
@@ -255,11 +256,9 @@ problems for $\tilde\xi$ and $\hat\xi$ have finite, attained optima.}
 
 \begin{pblock}{Homotopy training}
 \begin{minipage}[c]{19.9cm}\raggedright
-To reduce the regularizer bias, we apply a homotopy training technique
-inspired by classical interior-point methods \pcite{Wright, 1997}. During
-training, regularization is initiated at a large value and then
-progressively reduced, $\mu_1>\mu_2>\dots>\mu_S$. We call the method
-\key{CSP-IPM}.
+To mitigate the regularizer bias, we use a homotopy approach inspired by
+classical interior-point methods \pcite{Wright, 1997}, progressively
+reducing regularization during training, $\mu_1>\mu_2>\dots>\mu_f$.
 \end{minipage}\hfill
 \begin{minipage}[c]{13.3cm}\input{figures/homotopy.tex}\end{minipage}
 \end{pblock}

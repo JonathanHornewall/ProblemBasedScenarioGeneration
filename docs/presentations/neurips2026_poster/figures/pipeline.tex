@@ -26,11 +26,11 @@
     (opt) {optimization layer\\[0.35em]
       $\displaystyle\min_{z\in Z}\,G(z,\hat\xi)$};
   \node[box, fill=pTealTint, text width=5.0cm, right=2.3cm of opt] (cost)
-    {realized cost\\[0.35em]$G\bigl(z(\hat\xi),\xi\bigr)$};
+    {realized cost\\[0.35em]$G\bigl(\hat z(\hat\xi),\xi\bigr)$};
 
   \draw[flow] (x) -- (net);
   \draw[flow] (net) -- node[above=0.08cm, font=\normalsize] {$\hat\xi$} (opt);
-  \draw[flow] (opt) -- node[above=0.08cm, font=\normalsize] {$z(\hat\xi)$}
+  \draw[flow] (opt) -- node[above=0.08cm, font=\normalsize] {$\hat z(\hat\xi)$}
     (cost);
   \node[font=\small, text=pSlate, anchor=south] (obs)
     at ($(cost.north)+(0,0.75)$) {observed scenario $\xi$};
