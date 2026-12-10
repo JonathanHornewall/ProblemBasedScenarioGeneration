@@ -101,7 +101,7 @@
 \begin{column}{\colI}
 \postersection{1}{Background}
 
-\begin{pblock}[12.2cm]{Contextual optimization}
+\begin{pblock}[11.6cm]{Contextual optimization}
 A contextual optimization problem has random parameters $\xi\in\Xi$.
 Decisions $z\in Z$ are made based on contextual information
 $x\in\mathcal X$. We call $x$ the \term{context} and $\xi$ the
@@ -117,11 +117,13 @@ $\mathcal H$:
 \end{pblock}
 \vspace{0.9cm}
 
-\begin{pblock}[19.2cm]{Decision-focused learning}
+\begin{pblock}[19.8cm]{Decision-focused learning}
 Machine-learning models struggle to learn decisions when the constraints
-defining $Z$ are challenging. An alternative is to learn scenario
-predictions $\hat\xi:\mathcal X\to\Xi$, then solve the predicted problem:
-$z(\hat\xi)\in\argmin_{z\in Z}G(z,\hat\xi)$.
+defining $Z$ are challenging. An alternative is to use scenario
+predictions $\hat\xi:\mathcal X\to\Xi$, and use their induced decisions:
+\[
+  \hat z(x)=z\bigl(\hat\xi(x)\bigr)\in\argmin_{z\in Z}G\bigl(z,\hat\xi(x)\bigr).
+\]
 \key{Decision-focused learning} (DFL) trains $\hat\xi$ to generate
 scenarios that minimize the \term{decision-regret}:
 \gap
