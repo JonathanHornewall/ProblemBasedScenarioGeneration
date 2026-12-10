@@ -85,7 +85,6 @@
     Bengio, Frejinger, Lodi, Patel, Sankaranarayanan (2020), CPAIOR.\enspace
     Birge \& Louveaux (2011), \textit{Introduction to Stochastic
     Programming}, Springer.\enspace
-    Mandi \& Guns (2020), NeurIPS.\enspace
     Wright (1997), \textit{Primal-Dual Interior-Point Methods}, SIAM.};
   \node[anchor=east, align=flush right, inner sep=0pt, text=white,
     font=\small] at (138.0,1.45) {%
@@ -202,23 +201,16 @@ decisions; attained stochastic optima; $A$ and $W_\xi$ of full row rank.}
 
 \begin{pblock}[57.25cm]{Log-barrier regularization resolves the
 vanishing-gradient pathology}
-The decision map $z(\hat\xi)$ is non-differentiable: piecewise constant
-in $\hat q$ and with kinks in $\hat h$. To enable back-propagation, we
-regularize the decision-regret with a log-barrier, as in classical
-interior-point methods \pcite{cf.\ Mandi \& Guns, 2020}:
-\[
-  L_\mu(\hat\xi\mid x)=\E\bigl[G_\mu\bigl(z_\mu(\hat\xi),\xi\bigr)
-    -G_\mu\bigl(z_\mu^\#(x),\xi\bigr)\bigm| x\bigr],
-\]
-where $z_\mu^\#(x)$ minimizes $F_\mu(\cdot\mid x)$. Classical theory
-bounds the bias introduced by the regularizer ($n_1$, $n_2$: numbers of
-first- and second-stage variables):
-\[
-  0\le F\bigl(z_\mu^\#(x)\mid x\bigr)-F\bigl(z^\#(x)\mid x\bigr)
-  \le\mu\,(n_1+n_2).
-\]
-Regularization makes the decision-regret differentiable, but gradients may
-still be zero and uninformative in large regions.
+To enable back-propagation, we add a log-barrier or quadratic
+regularizer, $R_{\mu,\rho}(v)=\frac\rho2\|v\|^2-\mu\sum\nolimits_j\log v_j$:
+\begin{gather*}
+  G_{\mu,\rho}(z,\xi)=c^\top z+R_{\mu,\rho}(z)+Q_{\mu,\rho}(z,\xi),\\
+  Q_{\mu,\rho}(z,\xi)=\min_{y\in Y(z,\xi)}
+    \bigl\{q_\xi^\top y+R_{\mu,\rho}(y)\bigr\}.
+\end{gather*}
+For the log-barrier ($\rho=0$) we write $G_\mu$,
+$F_\mu(z\mid x)=\E[G_\mu(z,\xi)\mid x]$ and
+$z_\mu(\hat\xi)=\argmin_{z\in Z}G_\mu(z,\hat\xi)$.
 \gap
 \begin{center}\input{figures/regret.tex}\end{center}
 \smallprint{Analytic illustration: one decision $z\in[0,1]$, true expected
@@ -233,7 +225,12 @@ derivative with respect to either vector vanishes, the scenario is
 decision-optimizing:
 \gap
 \begin{ptheorem}{Theorem 2 (componentwise invexity)}
-Fix $x$, $\mu>0$ and a full-row-rank $\tilde W$. For every prediction
+Fix $x$, $\mu>0$ and a full-row-rank $\tilde W$. Let
+\[
+  L_\mu(\hat\xi\mid x)=\E\bigl[G_\mu\bigl(z_\mu(\hat\xi),\xi\bigr)
+    -G_\mu\bigl(z_\mu^\#(x),\xi\bigr)\bigm| x\bigr],
+\]
+where $z_\mu^\#(x)$ minimizes $F_\mu(\cdot\mid x)$. For every prediction
 \mbox{$\hat\xi=(\tilde W,\hat h,\hat q)$} whose single-scenario problem has a
 finite, attained optimum,
 \begin{align*}
