@@ -120,7 +120,7 @@ Machine-learning models struggle to learn decisions when constraints are
 challenging. An alternative is to train a scenario
 predictor and then use its induced decisions:
 \[
-  \hat z(x)=z\bigl(\hat\xi(x)\bigr)\in\argmin_{z\in Z}G\bigl(z,\hat\xi(x)\bigr).
+  \hat z(x)\in\argmin_{z\in Z}G\bigl(z,\hat\xi(x)\bigr).
 \]
 \key{Decision-focused learning} (DFL) optimizes the scenario predictor
 $\hat\xi$ over a hypothesis class $\mathcal H_\xi$ directly with respect
