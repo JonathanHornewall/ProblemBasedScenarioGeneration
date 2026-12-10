@@ -128,7 +128,8 @@ to \term{decision-regret}:
 \gap
 \begin{center}$\displaystyle
   \min_{\hat\xi\in\mathcal H_\xi}\
-  \frac1N\sum_{i=1}^N G\bigl(z(\hat\xi(x_i)),\xi_i\bigr).$\end{center}
+  \frac1N\sum_{i=1}^N \Bigl[G\bigl(z(\hat\xi(x_i)),\xi_i\bigr)
+    -G\bigl(z^\#(x_i),\xi_i\bigr)\Bigr].$\end{center}
 \gap
 \begin{center}\resizebox{\linewidth}{!}{\input{figures/pipeline.tex}}\end{center}
 \gap
@@ -222,7 +223,8 @@ induced decision is optimal:
 \begin{ptheorem}{Theorem 2 (componentwise invexity)}
 Fix $x$, $\mu>0$ and a full-row-rank $\tilde W$. Let
 \[
-  L_\mu(\hat\xi\mid x)=\E\bigl[G_\mu\bigl(z_\mu(\hat\xi),\xi\bigr)\bigm| x\bigr].
+  L_\mu(\hat\xi\mid x)=\E\bigl[G_\mu\bigl(z_\mu(\hat\xi),\xi\bigr)
+    -G_\mu\bigl(z_\mu^\#(x),\xi\bigr)\bigm| x\bigr].
 \]
 For every prediction \mbox{$\hat\xi=(\tilde W,\hat h,\hat q)$},
 \begin{align*}
