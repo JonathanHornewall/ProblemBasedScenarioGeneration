@@ -209,9 +209,8 @@ regularizer:
     \bigl\{q_\xi^\top y+R_{\mu,\rho}(y)\bigr\},\\
   R_{\mu,\rho}(v)=\tfrac\rho2\|v\|^2-\mu\sum\nolimits_j\log v_j.
 \end{gather*}
-For the log-barrier ($\rho=0$) we write $G_\mu$,
-$F_\mu(z\mid x)=\E[G_\mu(z,\xi)\mid x]$ and
-$z_\mu(\hat\xi)=\argmin_{z\in Z}G_\mu(z,\hat\xi)$.
+Differentiability does not guarantee informative gradients. For
+quadratic regularization, they disappear in large regions:
 \gap
 \begin{center}\input{figures/regret.tex}\end{center}
 \smallprint{Analytic illustration: one decision $z\in[0,1]$, true expected
