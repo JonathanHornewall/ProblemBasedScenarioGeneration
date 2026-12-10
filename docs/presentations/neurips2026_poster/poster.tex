@@ -88,8 +88,6 @@
     Estes \& Richard (2023), INFORMS J.\ Optim.\enspace
     Homem-de-Mello, Valencia, Lagos, Lagos (2024), arXiv:2411.03520.\enspace
     Mandi \& Guns (2020), NeurIPS.\enspace
-    Mandi, Mahmutogullari, Berden, Guns (2025), arXiv:2508.11365.\enspace
-    Veviurko, Böhmer, de Weerdt (2024), arXiv:2307.16304.\enspace
     Wright (1997), \textit{Primal-Dual Interior-Point Methods}, SIAM.};
   \node[anchor=east, align=flush right, inner sep=0pt, text=white,
     font=\small] at (138.0,1.45) {%
@@ -144,8 +142,7 @@ scenarios that minimize the \term{decision-regret}:
 \vspace{0.9cm}
 
 \begin{pblock}[15.95cm]{Contextual linear recourse problems}
-A subclass of contextual optimization problems with a rich literature and
-essential applications, notably in energy. A first-stage decision
+A subclass of contextual optimization problems. A first-stage decision
 $z\in Z$ is made based on the observed context $x$; a second-stage,
 corrective decision $y\in Y(z,\xi)$ is made after the fact, when the
 scenario is observed. A scenario $\xi=(W_\xi,h_\xi,q_\xi)$ consists of a
@@ -228,10 +225,7 @@ first- and second-stage variables):
   \le\mu\,(n_1+n_2).
 \]
 Regularization makes the decision-regret differentiable, but gradients may
-still be zero and uninformative in large regions. This known pathology
-limits the reliability of generic differentiable optimization layers,
-justifying specialized convex surrogates
-\pcite{Veviurko et al., 2024; Mandi et al., 2025}.
+still be zero and uninformative in large regions.
 \gap
 \begin{center}\input{figures/regret.tex}\end{center}
 \smallprint{Analytic illustration: one decision $z\in[0,1]$, true expected
