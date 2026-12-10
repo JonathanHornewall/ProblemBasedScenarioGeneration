@@ -197,7 +197,7 @@ decisions; attained stochastic optima; $A$ and $W_\xi$ of full row rank.}
 \begin{column}{\gutter}\end{column}
 \begin{column}{\colA}
 
-\begin{pblock}[57.07cm]{Making decision-regret\newline differentiable via regularization}
+\begin{pblock}{Making decision-regret\newline differentiable via regularization}
 To make the training loss differentiable, we add a log-barrier or quadratic
 regularizer:
 \begin{gather*}
@@ -206,6 +206,10 @@ regularizer:
     \bigl\{q_\xi^\top y+R_{\mu,\rho}(y)\bigr\},\\
   R_{\mu,\rho}(v)=\tfrac\rho2\|v\|^2-\mu\sum\nolimits_j\log v_j.
 \end{gather*}
+{\boldfont Remark:} Theorem 1 extends to the regularized problem.
+\end{pblock}
+
+\begin{pblock}[40.17cm]{Avoiding vanishing gradients with log-barriers}
 Differentiability does not guarantee informative gradients. For
 quadratic regularization, they disappear in large regions:
 \gap
