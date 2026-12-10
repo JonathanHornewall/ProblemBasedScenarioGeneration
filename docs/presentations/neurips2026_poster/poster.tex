@@ -141,16 +141,15 @@ scenarios that minimize the \term{decision-regret}:
 \begin{pblock}[15.95cm]{Contextual linear recourse problems}
 A subclass of contextual optimization problems. A first-stage decision
 $z\in Z$ is made based on the observed context $x$; a second-stage,
-corrective decision $y\in Y(z,\xi)$ is made after the fact, when the
+corrective decision $y$ is made after the fact, when the
 scenario is observed. A scenario $\xi=(W_\xi,h_\xi,q_\xi)$ consists of a
 constraint matrix, a right-hand-side vector and a cost vector; together
 with the first-stage decision, it determines the constraints on the
 second-stage decision \pcite{notation of Birge \& Louveaux, 2011}:
 \gap
 \begin{gather*}
-  G(z,\xi)=c^\top z+Q(z,\xi),\qquad
-  Q(z,\xi)=\min_{y\in Y(z,\xi)}q_\xi^\top y,\\
-  Z=\{z\ge0:Az=b\},\qquad Y(z,\xi)=\{y\ge0:W_\xi y=h_\xi-Tz\}.
+  G(z,\xi)=c^\top z+Q(z,\xi),\qquad Z=\{z\ge0:Az=b\},\\
+  Q(z,\xi)=\min_{\substack{y\ge0\\W_\xi y=h_\xi-Tz}}q_\xi^\top y.
 \end{gather*}
 \gap
 \end{pblock}
@@ -206,7 +205,7 @@ To enable back-propagation, we add a log-barrier or quadratic
 regularizer, $R_{\mu,\rho}(v)=\frac\rho2\|v\|^2-\mu\sum\nolimits_j\log v_j$:
 \begin{gather*}
   G_{\mu,\rho}(z,\xi)=c^\top z+R_{\mu,\rho}(z)+Q_{\mu,\rho}(z,\xi),\\
-  Q_{\mu,\rho}(z,\xi)=\min_{y\in Y(z,\xi)}
+  Q_{\mu,\rho}(z,\xi)=\min_{\substack{y\ge0\\W_\xi y=h_\xi-Tz}}
     \bigl\{q_\xi^\top y+R_{\mu,\rho}(y)\bigr\}.
 \end{gather*}
 For the log-barrier ($\rho=0$) we write $G_\mu$,
